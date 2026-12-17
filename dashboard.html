@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Rekap Pemantauan Bantuan Sarana Keterampilan Menulis SD Tahun 2026</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%2393C5FD'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%23FFFFFF'/%3E%3Crect x='42' y='15' width='8' height='35' rx='2' fill='%2386EFAC'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #152B47;
+      --slate: #334E68;
+      --bg: #F4F7FA;
+      --card-bg: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E5ECF3;
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #16A34A;
+      --green-dark: #15803D;
+      --green-bg: #F0FDF4;
+      --green-border: #BBF7D0;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --slate-bar: #64748B;
+      --radius: 16px;
+      --shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px clamp(20px, 6vw, 72px) 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: 0 8px 28px rgba(30, 58, 95, 0.14);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::after {
+      content: "";
+      position: absolute;
+      right: -55px;
+      top: -55px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-title-wrap {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .header-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #BFDBFE;
+      margin-bottom: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+    }
+
+    .header-card h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .header-sub {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .btn-header:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-header:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-header-solid {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+    }
+
+    .btn-header-solid:hover:not(:disabled) {
+      background: #EFF6FF;
+    }
+
+    .auto-refresh-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.2);
+      color: #E2E8F0;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auto-refresh-toggle input {
+      accent-color: #4ADE80;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* Top Control Row: View Tabs + Kecamatan Filter */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .view-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .view-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .pill-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: var(--slate);
+    }
+
+    .view-tab-btn.active .pill-count {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .scope-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select,
+    input[type="search"] {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus,
+    input[type="search"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .btn-clear-scope {
+      border: 1px solid var(--blue-border);
+      background: var(--blue-bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-clear-scope:hover {
+      background: #DBEAFE;
+    }
+
+    /* Alerts */
+    .alert-box {
+      display: none;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-warn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350F;
+    }
+
+    .alert-danger {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .alert-box strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .alert-box code {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* Loading */
+    .loading-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 64px 24px;
+      color: var(--slate);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-header.loading .spinner {
+      display: inline-block;
+    }
+
+    .spinner-lg {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid #E2E8F0;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* KPI Row (4 clean cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-navy { background: #EDF2F7; color: var(--navy); }
+    .tag-green { background: var(--green-bg); color: var(--green-dark); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-header h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .card-header p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Donut Charts Grid (2x2) */
+    .donuts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .donuts-grid .card {
+      margin-bottom: 0;
+    }
+
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      flex-shrink: 0;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-center-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .legend-text {
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .legend-val {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .legend-val span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Horizontal Bar Chart (Kendala & Kecamatan) */
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hbar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      margin: -8px -10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .hbar-item:hover {
+      background: #F8FAFC;
+    }
+
+    .hbar-item.active-item {
+      background: var(--blue-bg);
+    }
+
+    .hbar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .hbar-label {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .hbar-num {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hbar-num span {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 5px;
+    }
+
+    .hbar-track {
+      width: 100%;
+      height: 11px;
+      background: #EEF2F6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Kecamatan Visual Chart Grid */
+    .kec-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 28px;
+    }
+
+    .kec-bar-item {
+      padding: 8px 10px;
+      margin: -4px -10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .kec-bar-item:hover {
+      background: #F8FAFC;
+    }
+
+    .kec-bar-item.active-item {
+      background: var(--blue-bg);
+    }
+
+    .kec-bar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .kec-bar-name {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .kec-bar-stat {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kec-bar-stat strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .kec-bar-track {
+      width: 100%;
+      height: 9px;
+      background: #EEF2F6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kec-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+      transition: width 0.35s ease;
+    }
+
+    .kec-bar-fill.full {
+      background: var(--green);
+    }
+
+    /* Buttons & Filters in Detail Tab */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--blue-bg);
+      border-color: var(--navy);
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sub-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .sub-tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--slate);
+    }
+
+    .sub-tab-btn.active .sub-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-row input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* Clean Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--slate);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #FAFBFD;
+    }
+
+    .school-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .school-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .badge-wrap {
+      white-space: normal;
+      border-radius: 7px;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-gray { background: #F1F5F9; color: var(--muted); border: 1px solid var(--border-soft); }
+
+    /* Questions */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 16px 20px;
+      background: #FAFBFD;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .question-school {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .question-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .question-body {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .question-foot {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .donuts-grid,
+      .kec-chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 16px 48px;
+      }
+      .header-card {
+        padding: 20px 18px;
+      }
+      .header-card h1 {
+        font-size: 17.5px;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .donut-layout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .donut-wrap {
+        align-self: center;
+      }
+      .view-tabs {
+        width: 100%;
+      }
+      .view-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .btn-header {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <div class="header-kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Dashboard Rekapitulasi</span>
+          </div>
+          <h1>Progres Bantuan Sarana Keterampilan Menulis SD Tahun 2026</h1>
+          <div class="header-sub">
+            <span id="lastUpdated">Memuat data dari Google Sheets...</span>
+            <span id="modeBadge"></span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <label class="auto-refresh-toggle" title="Perbarui otomatis setiap 30 detik">
+            <input type="checkbox" id="chkAutoRefresh" />
+            <span>Auto 30 dtk</span>
+          </label>
+          <button type="button" class="btn-header" id="btnToggleDemo" title="Pratinjau grafik dengan isian dummy tanpa mengubah Google Sheets">
+            <span id="btnToggleDemoText">Coba Dummy</span>
+          </button>
+          <button type="button" class="btn-header" id="btnRefresh">
+            <span class="spinner"></span>
+            <span id="btnRefreshText">Muat Ulang</span>
+          </button>
+          <a href="./index.html" class="btn-header btn-header-solid">Isi Formulir</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Alerts -->
+    <div class="alert-box alert-warn" id="alertNotice" role="alert"></div>
+    <div class="alert-box alert-danger" id="alertError" role="alert"></div>
+
+    <!-- Loading -->
+    <div class="loading-panel" id="loadingPanel">
+      <div class="spinner-lg"></div>
+      <div>Mengambil data rekapitulasi sekolah dari Google Sheets...</div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <main id="dashboardContent" class="hidden">
+      <!-- Navigation Tabs & Kecamatan Filter -->
+      <div class="control-bar">
+        <nav class="view-tabs" id="mainViewTabs" aria-label="Tampilan dashboard">
+          <button type="button" class="view-tab-btn active" data-view="overview">Ringkasan &amp; Grafik</button>
+          <button type="button" class="view-tab-btn" data-view="schools">
+            Detail Sekolah <span class="pill-count" id="navCountSchools">0</span>
+          </button>
+          <button type="button" class="view-tab-btn" data-view="questions">
+            Pertanyaan <span class="pill-count" id="navCountQuestions">0</span>
+          </button>
+        </nav>
+
+        <div class="scope-controls">
+          <select id="filterKecamatan" aria-label="Filter Kecamatan">
+            <option value="">Semua Kecamatan</option>
+          </select>
+          <button type="button" class="btn-clear-scope hidden" id="btnClearScope">Reset Wilayah &times;</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: RINGKASAN & GRAFIK -->
+      <div id="viewOverview">
+        <!-- 4 Clean KPI Cards -->
+        <section class="kpi-grid" aria-label="Ringkasan angka utama">
+          <div class="kpi-card">
+            <div class="kpi-label">Sudah Mengisi</div>
+            <div class="kpi-main">
+              <div class="kpi-value" id="kpiPengisian">0</div>
+              <span class="kpi-tag tag-navy" id="kpiPengisianPct">0%</span>
+            </div>
+            <div class="kpi-sub" id="kpiPengisianSub">dari 0 sekolah sasaran</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Sudah Belanja SIPLah</div>
+            <div class="kpi-main">
+              <div class="kpi-value" id="kpiBelanja">0</div>
+              <span class="kpi-tag tag-blue" id="kpiBelanjaPct">0%</span>
+            </div>
+            <div class="kpi-sub" id="kpiBelanjaSub">dari sekolah yang mengisi</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Barang Sudah Diterima</div>
+            <div class="kpi-main">
+              <div class="kpi-value" id="kpiBarang">0</div>
+              <span class="kpi-tag tag-blue" id="kpiBarangPct">0%</span>
+            </div>
+            <div class="kpi-sub" id="kpiBarangSub">dari sekolah yang mengisi</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Tuntas Tanpa Kendala</div>
+            <div class="kpi-main">
+              <div class="kpi-value" id="kpiTuntas">0</div>
+              <span class="kpi-tag tag-green" id="kpiTuntasPct">0%</span>
+            </div>
+            <div class="kpi-sub" id="kpiTuntasSub">0 sekolah memiliki kendala</div>
+          </div>
+        </section>
+
+        <!-- 4 Donut Charts (2x2) -->
+        <section class="donuts-grid" aria-label="Grafik donat progres">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Progres Pengisian Formulir</h2>
+                <p>Perbandingan sekolah sudah dan belum mengisi</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="donutPengisian"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Status Belanja SIPLah</h2>
+                <p>Distribusi dari sekolah yang sudah mengisi</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="donutBelanja"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Status Penerimaan Barang</h2>
+                <p>Distribusi dari sekolah yang sudah mengisi</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="donutBarang"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Status Pembayaran ke Penyedia</h2>
+                <p>Distribusi dari sekolah yang sudah mengisi</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="donutBayar"></div>
+          </div>
+        </section>
+
+        <!-- Horizontal Bar Chart: Kendala Utama -->
+        <section class="card" aria-label="Grafik kendala utama">
+          <div class="card-header">
+            <div>
+              <h2>Grafik Kendala Utama Sekolah</h2>
+              <p>Klik salah satu batang grafik untuk melihat daftar sekolahnya</p>
+            </div>
+          </div>
+          <div class="hbar-list" id="chartKendala"></div>
+        </section>
+
+        <!-- Visual Bar Chart: Progres per Kecamatan -->
+        <section class="card" aria-label="Grafik progres per kecamatan">
+          <div class="card-header">
+            <div>
+              <h2>Grafik Progres Pengisian per Kecamatan</h2>
+              <p>Klik kecamatan untuk memfilter seluruh grafik ke wilayah tersebut</p>
+            </div>
+            <div class="scope-controls">
+              <select id="sortKecamatan" aria-label="Urutkan kecamatan">
+                <option value="pctDesc">Urut: Progres Tertinggi</option>
+                <option value="pctAsc">Urut: Progres Terendah</option>
+                <option value="belumDesc">Urut: Belum Isi Terbanyak</option>
+                <option value="name">Urut: Nama A–Z</option>
+              </select>
+              <button type="button" class="btn-outline" id="btnExportKecCsv">Unduh CSV</button>
+            </div>
+          </div>
+          <div class="kec-chart-grid" id="kecChartGrid"></div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: DETAIL SEKOLAH -->
+      <section class="card hidden" id="viewSchools" aria-label="Detail per sekolah">
+        <div class="card-header">
+          <div>
+            <h2>Detail Progres per Sekolah</h2>
+            <p>Saring sekolah yang sudah mengisi, belum mengisi, atau memiliki kendala tertentu</p>
+          </div>
+          <button type="button" class="btn-outline" id="btnExportSchoolsCsv">Unduh CSV (Sesuai Filter)</button>
+        </div>
+
+        <div class="sub-tabs" id="statusTabs">
+          <button type="button" class="sub-tab-btn active" data-tab="all">
+            Semua <span class="sub-tab-count" id="tabCountAll">0</span>
+          </button>
+          <button type="button" class="sub-tab-btn" data-tab="submitted">
+            Sudah Mengisi <span class="sub-tab-count" id="tabCountSubmitted">0</span>
+          </button>
+          <button type="button" class="sub-tab-btn" data-tab="pending">
+            Belum Mengisi <span class="sub-tab-count" id="tabCountPending">0</span>
+          </button>
+          <button type="button" class="sub-tab-btn" data-tab="kendala">
+            Ada Kendala <span class="sub-tab-count" id="tabCountKendala">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-row">
+          <input type="search" id="searchInput" placeholder="Cari NPSN, nama sekolah, kecamatan, atau pengisi..." />
+          <select id="filterKendala" aria-label="Filter kendala">
+            <option value="">Semua Kendala</option>
+          </select>
+          <select id="pageSizeSelect" aria-label="Baris per halaman">
+            <option value="25">25 baris</option>
+            <option value="50" selected>50 baris</option>
+            <option value="100">100 baris</option>
+            <option value="all">Semua</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:44px; text-align:center;">No</th>
+                <th>Sekolah</th>
+                <th>Status</th>
+                <th>Belanja SIPLah</th>
+                <th>Barang</th>
+                <th>Pembayaran</th>
+                <th>Kendala Utama</th>
+              </tr>
+            </thead>
+            <tbody id="schoolTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <div id="paginationInfo">Menampilkan 0 sekolah</div>
+          <div class="pagination-controls">
+            <button type="button" class="btn-outline" id="btnPrevPage">&larr; Sebelumnya</button>
+            <span id="pageIndicator" style="font-weight:600; color:var(--navy);">1 / 1</span>
+            <button type="button" class="btn-outline" id="btnNextPage">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PERTANYAAN DISKUSI -->
+      <section class="card hidden" id="viewQuestions" aria-label="Pertanyaan sesi diskusi">
+        <div class="card-header">
+          <div>
+            <h2>Pertanyaan untuk Sesi Diskusi</h2>
+            <p>Pertanyaan yang dikirim perwakilan sekolah untuk dibahas bersama saat acara</p>
+          </div>
+        </div>
+        <div id="questionsContainer"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Bidang Pembinaan Sekolah Dasar &bull; 2026
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const GAS_URL = String(
+        (window.APP_CONFIG && window.APP_CONFIG.GAS_WEBAPP_URL) || ""
+      ).trim();
+
+      const IS_LIVE_BACKEND =
+        /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec(\?.*)?$/i.test(GAS_URL);
+
+      const REQUEST_TIMEOUT_MS = 25000;
+      const AUTO_REFRESH_MS = 30000;
+      const STORAGE_KEY = "simenulis_sd_2026_submissions";
+
+      const COLORS = {
+        green: "#16A34A",
+        amber: "#D97706",
+        red: "#DC2626",
+        navy: "#1E3A5F",
+        blue: "#2563EB",
+        gray: "#CBD5E1",
+        slate: "#64748B"
+      };
+
+      const BELANJA_OPTS = [
+        { key: "Sudah belanja di SIPLah", label: "Sudah belanja", color: COLORS.green },
+        { key: "Masih proses pemilihan/pemesanan di SIPLah", label: "Proses pemesanan", color: COLORS.amber },
+        { key: "Belum melakukan belanja di SIPLah", label: "Belum belanja", color: COLORS.red }
+      ];
+
+      const BARANG_OPTS = [
+        { key: "Sudah diterima", label: "Sudah diterima", color: COLORS.green },
+        { key: "Masih proses pengiriman", label: "Proses pengiriman", color: COLORS.amber },
+        { key: "Belum dikirim / Belum belanja", label: "Belum dikirim / belanja", color: COLORS.red }
+      ];
+
+      const BAYAR_OPTS = [
+        { key: "Sudah melakukan pembayaran", label: "Sudah bayar", color: COLORS.green },
+        { key: "Belum melakukan pembayaran", label: "Belum bayar", color: COLORS.red }
+      ];
+
+      const KENDALA_OPTS = [
+        { key: "Tidak ada kendala (sudah tuntas)", label: "Tidak ada kendala (sudah tuntas)", color: COLORS.green },
+        { key: "Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI", label: "Belum menerima email/SMS aktivasi VA BSI", color: COLORS.red },
+        { key: "Salah email/HP Kepala Sekolah/Bendahara", label: "Salah email/HP Kepala Sekolah/Bendahara", color: COLORS.red },
+        { key: "Kendala pemesanan/penyedia di SIPLah", label: "Kendala pemesanan/penyedia di SIPLah", color: COLORS.amber },
+        { key: "Barang belum tiba", label: "Barang belum tiba", color: COLORS.amber },
+        { key: "Lainnya", label: "Lainnya", color: COLORS.slate }
+      ];
+
+      // State
+      let liveSchools = [];
+      let liveUpdatedAt = "";
+      let allSchools = [];
+      let isDemoMode = /[?&]demo=1(?:&|$)/.test(window.location.search);
+      let activeView = "overview";
+      let selectedKecamatan = "";
+      let activeTab = "all";
+      let selectedKendala = "";
+      let searchQuery = "";
+      let sortKecMode = "pctDesc";
+      let pageSize = 50;
+      let currentPage = 1;
+      let autoRefreshTimer = null;
+      let isLoading = false;
+
+      // DOM refs
+      const lastUpdatedEl = document.getElementById("lastUpdated");
+      const modeBadgeEl = document.getElementById("modeBadge");
+      const btnToggleDemo = document.getElementById("btnToggleDemo");
+      const btnToggleDemoText = document.getElementById("btnToggleDemoText");
+      const btnRefresh = document.getElementById("btnRefresh");
+      const btnRefreshText = document.getElementById("btnRefreshText");
+      const chkAutoRefresh = document.getElementById("chkAutoRefresh");
+
+      const alertNotice = document.getElementById("alertNotice");
+      const alertError = document.getElementById("alertError");
+      const loadingPanel = document.getElementById("loadingPanel");
+      const dashboardContent = document.getElementById("dashboardContent");
+
+      const mainViewTabs = document.getElementById("mainViewTabs");
+      const viewOverview = document.getElementById("viewOverview");
+      const viewSchools = document.getElementById("viewSchools");
+      const viewQuestions = document.getElementById("viewQuestions");
+      const navCountSchools = document.getElementById("navCountSchools");
+      const navCountQuestions = document.getElementById("navCountQuestions");
+
+      const filterKecamatanEl = document.getElementById("filterKecamatan");
+      const btnClearScope = document.getElementById("btnClearScope");
+      const sortKecamatanEl = document.getElementById("sortKecamatan");
+      const kecChartGrid = document.getElementById("kecChartGrid");
+
+      const statusTabs = document.getElementById("statusTabs");
+      const searchInput = document.getElementById("searchInput");
+      const filterKendalaEl = document.getElementById("filterKendala");
+      const pageSizeSelect = document.getElementById("pageSizeSelect");
+      const schoolTableBody = document.getElementById("schoolTableBody");
+      const paginationInfo = document.getElementById("paginationInfo");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const btnPrevPage = document.getElementById("btnPrevPage");
+      const btnNextPage = document.getElementById("btnNextPage");
+      const questionsContainer = document.getElementById("questionsContainer");
+
+      const btnExportKecCsv = document.getElementById("btnExportKecCsv");
+      const btnExportSchoolsCsv = document.getElementById("btnExportSchoolsCsv");
+
+      KENDALA_OPTS.forEach(function (opt) {
+        const option = document.createElement("option");
+        option.value = opt.key;
+        option.textContent = opt.label;
+        filterKendalaEl.appendChild(option);
+      });
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function pct(part, total) {
+        return total ? (part / total) * 100 : 0;
+      }
+
+      function fmtPct(value) {
+        return value.toFixed(1).replace(".", ",") + "%";
+      }
+
+      function fmtNum(n) {
+        return Number(n || 0).toLocaleString("id-ID");
+      }
+
+      function normalizeKendalaCategory(kendalaStr) {
+        const val = String(kendalaStr || "").trim();
+        if (!val) return "";
+        if (val.indexOf("Lainnya") === 0) return "Lainnya";
+        for (let i = 0; i < KENDALA_OPTS.length; i++) {
+          if (KENDALA_OPTS[i].key === val) return KENDALA_OPTS[i].key;
+        }
+        return "Lainnya";
+      }
+
+      function isTuntas(s) {
+        return s.sudahMengisi && s.kendala === "Tidak ada kendala (sudah tuntas)";
+      }
+
+      function hasKendala(s) {
+        return s.sudahMengisi && Boolean(s.kendala) && !isTuntas(s);
+      }
+
+      function showNotice(html) {
+        if (!html) {
+          alertNotice.innerHTML = "";
+          alertNotice.classList.remove("show");
+          return;
+        }
+        alertNotice.innerHTML = html;
+        alertNotice.classList.add("show");
+      }
+
+      function showError(html) {
+        if (!html) {
+          alertError.innerHTML = "";
+          alertError.classList.remove("show");
+          return;
+        }
+        alertError.innerHTML = html;
+        alertError.classList.add("show");
+      }
+
+      function switchView(viewName) {
+        activeView = viewName;
+        mainViewTabs.querySelectorAll(".view-tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.view === viewName);
+        });
+        viewOverview.classList.toggle("hidden", viewName !== "overview");
+        viewSchools.classList.toggle("hidden", viewName !== "schools");
+        viewQuestions.classList.toggle("hidden", viewName !== "questions");
+      }
+
+      // ============================================================
+      // FETCH DATA
+      // ============================================================
+      async function fetchDashboardData() {
+        if (isLoading) return;
+        isLoading = true;
+        btnRefresh.disabled = true;
+        btnRefresh.classList.add("loading");
+        btnRefreshText.textContent = "Memuat...";
+        showError("");
+
+        if (!IS_LIVE_BACKEND) {
+          loadSimulationData();
+          isLoading = false;
+          btnRefresh.disabled = false;
+          btnRefresh.classList.remove("loading");
+          btnRefreshText.textContent = "Muat Ulang";
+          return;
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(function () {
+          controller.abort();
+        }, REQUEST_TIMEOUT_MS);
+
+        try {
+          const sep = GAS_URL.indexOf("?") === -1 ? "?" : "&";
+          const url = GAS_URL + sep + "action=getDashboard&_t=" + Date.now();
+          const res = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
+          if (!res.ok) throw new Error("Server merespons status HTTP " + res.status + ".");
+
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (_e) {
+            throw new Error("Respons server tidak berupa JSON. Pastikan akses Web App Apps Script adalah 'Siapa saja (Anyone)'.");
+          }
+
+          if (!data || !data.ok) {
+            const errMsg = (data && data.error) || "Gagal mengambil data dashboard.";
+            if (/action tidak dikenali/i.test(errMsg)) {
+              showNotice(
+                "<strong>Pembaruan Google Apps Script Diperlukan</strong>" +
+                "Endpoint <code>action=getDashboard</code> belum aktif pada Web App Anda. " +
+                "Salin kode terbaru dari <code>gas/Code.gs</code> ke editor Apps Script, lalu klik " +
+                "<strong>Terapkan &rarr; Kelola deployment &rarr; ikon pensil (Edit) &rarr; Versi: Versi baru &rarr; Terapkan</strong>, " +
+                "kemudian klik <strong>Muat Ulang</strong>."
+              );
+              loadingPanel.classList.add("hidden");
+              return;
+            }
+            throw new Error(errMsg);
+          }
+
+          showNotice("");
+          liveSchools = Array.isArray(data.schools) ? data.schools : [];
+          liveUpdatedAt = data.updatedAt || "-";
+
+          if (isDemoMode) {
+            activateDemoData();
+          } else {
+            allSchools = liveSchools;
+            lastUpdatedEl.textContent = "Diperbarui: " + liveUpdatedAt;
+            modeBadgeEl.textContent = "• Google Sheets Live";
+            syncDemoButtonUI();
+          }
+
+          populateKecamatanDropdown();
+          loadingPanel.classList.add("hidden");
+          dashboardContent.classList.remove("hidden");
+          renderAll();
+        } catch (err) {
+          const msg =
+            err && err.name === "AbortError"
+              ? "Waktu koneksi habis. Periksa jaringan lalu klik Muat Ulang."
+              : (err && err.message) || "Gagal terhubung ke Google Sheets.";
+          showError("<strong>Gagal Memuat Dashboard</strong>" + escapeHtml(msg));
+          loadingPanel.classList.add("hidden");
+        } finally {
+          clearTimeout(timer);
+          isLoading = false;
+          btnRefresh.disabled = false;
+          btnRefresh.classList.remove("loading");
+          btnRefreshText.textContent = "Muat Ulang";
+        }
+      }
+
+      function loadSimulationData() {
+        const samples = [
+          { npsn: "20200001", namaSekolah: "SDN 1 Ciamis", kecamatan: "Kec. Ciamis" },
+          { npsn: "20200002", namaSekolah: "SDN 1 Kawali", kecamatan: "Kec. Kawali" },
+          { npsn: "20200003", namaSekolah: "SDN 3 Dewasari", kecamatan: "Kec. Cijeungjing" }
+        ];
+        let localMap = {};
+        try {
+          localMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+        } catch (_e) {
+          localMap = {};
+        }
+
+        liveSchools = samples.map(function (s) {
+          const sub = localMap[s.npsn];
+          return {
+            npsn: s.npsn,
+            namaSekolah: s.namaSekolah,
+            kecamatan: s.kecamatan,
+            sudahMengisi: Boolean(sub),
+            waktu: sub ? sub.waktu || "" : "",
+            namaPengisi: sub ? sub.namaPengisi || "" : "",
+            jabatan: sub ? sub.jabatan || "" : "",
+            statusBelanja: sub ? sub.statusBelanja || "" : "",
+            statusBarang: sub ? sub.statusBarang || "" : "",
+            statusPembayaran: sub ? sub.statusPembayaran || "" : "",
+            kendala: sub ? sub.kendala || "" : "",
+            pertanyaan: sub && sub.uraianKendala && sub.uraianKendala !== "-" ? sub.uraianKendala : ""
+          };
+        });
+        liveUpdatedAt = "Mode Simulasi Lokal";
+
+        if (isDemoMode) {
+          activateDemoData();
+        } else {
+          allSchools = liveSchools;
+          showNotice("<strong>Mode Simulasi Lokal</strong>URL Google Apps Script belum diisi di <code>config.js</code>.");
+          lastUpdatedEl.textContent = liveUpdatedAt;
+          modeBadgeEl.textContent = "";
+          syncDemoButtonUI();
+        }
+        populateKecamatanDropdown();
+        loadingPanel.classList.add("hidden");
+        dashboardContent.classList.remove("hidden");
+        renderAll();
+      }
+
+      // ============================================================
+      // GENERATOR DATA DUMMY (PRATINJAU LOKAL — TIDAK UBAH SHEETS)
+      // ============================================================
+      function syncDemoButtonUI() {
+        btnToggleDemoText.textContent = isDemoMode ? "Kembali ke Data Live" : "Coba Dummy";
+        btnToggleDemo.style.background = isDemoMode ? "#FEF3C7" : "";
+        btnToggleDemo.style.color = isDemoMode ? "#92400E" : "";
+        btnToggleDemo.style.borderColor = isDemoMode ? "#FCD34D" : "";
+      }
+
+      function buildDummySchools(baseList) {
+        const source = baseList && baseList.length > 0 ? baseList : [
+          { npsn: "20212578", namaSekolah: "SDN 1 CIGAYAM", kecamatan: "Kec. Banjaranyar" },
+          { npsn: "20212660", namaSekolah: "SDN 1 KARYAMUKTI", kecamatan: "Kec. Banjaranyar" },
+          { npsn: "20212563", namaSekolah: "SDN 1 CICAPAR", kecamatan: "Kec. Banjarsari" },
+          { npsn: "70053133", namaSekolah: "SDIT AN-NUR BANJARSARI", kecamatan: "Kec. Banjarsari" },
+          { npsn: "20211440", namaSekolah: "SDN 2 TAMBAKSARI", kecamatan: "Kec. Tambaksari" },
+          { npsn: "20211755", namaSekolah: "SDN 4 KASO", kecamatan: "Kec. Tambaksari" }
+        ];
+
+        // PRNG deterministik agar hasil dummy konsisten & realistis
+        let seed = 20261217;
+        function rand() {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+
+        const namaDepan = [
+          "Asep", "Dedi", "Yayan", "Tatang", "Hendra", "Nandang", "Ujang", "Eman",
+          "Siti", "Ai", "Euis", "Neni", "Rina", "Lilis", "Wati", "Yuli", "Dewi", "Nina"
+        ];
+        const namaBelakang = [
+          "Hidayat", "Suryana", "Kurniawan", "Setiawan", "Permana", "Nugraha",
+          "Rahmawati", "Mulyani", "Kusumah", "Saputra", "Wahyuni", "Lestari", "Fauzi"
+        ];
+        const jabatanList = ["Kepala Sekolah", "Bendahara", "Operator Sekolah"];
+        const lainnyaDetail = [
+          "Lainnya: Pergantian Kepala Sekolah baru sehingga perlu pembaruan data penandatangan",
+          "Lainnya: Stok sarana di penyedia terdekat masih menunggu restock minggu depan",
+          "Lainnya: Akun SIPLah sekolah sedang proses reset kata sandi",
+          "Lainnya: Kendala jaringan internet saat mengunggah BAST di SIPLah"
+        ];
+        const pertanyaanList = [
+          "Apakah batas akhir pembayaran ke penyedia dapat diperpanjang apabila pengiriman barang melewati jadwal estimasi?",
+          "Bagaimana prosedur perubahan nomor HP Bendahara untuk menerima kode OTP aktivasi Virtual Account BSI?",
+          "Jika barang datang sebagian (bertahap), apakah BAST di SIPLah dibuat setelah seluruh paket lengkap diterima?",
+          "Apakah bukti pembayaran dan dokumentasi penerimaan barang juga wajib diunggah di luar aplikasi SIPLah?",
+          "Penyedia di SIPLah meminta konfirmasi ulang spesifikasi paket, apakah ada daftar spesifikasi acuan resmi?",
+          "Kepala Sekolah kami baru saja mutasi bulan ini, bagaimana mekanisme aktivasi VA BSI untuk Plt. Kepala Sekolah?",
+          "Apakah biaya ongkos kirim sudah termasuk dalam pagu harga satuan di katalog SIPLah?",
+          "Bagaimana penanganan apabila ditemukan 1–2 item sarana menulis yang rusak saat paket dibuka di sekolah?",
+          "Email sekolah yang terdaftar di VA BSI sudah tidak aktif, ke mana kami harus mengajukan koreksi data?",
+          "Apakah sekolah yang sudah tuntas pembayaran masih perlu membawa berkas fisik saat kegiatan evaluasi nanti?",
+          "Mohon penjelasan tahapan rekonsiliasi pajak atas belanja sarana keterampilan menulis di SIPLah.",
+          "Jika pemesanan di SIPLah dibatalkan oleh penyedia karena stok habis, apakah bisa langsung memilih penyedia lain?"
+        ];
+
+        // Buat variasi tingkat progres per kecamatan (termasuk ada yang 100%, tinggi, sedang, rendah)
+        const kecRates = {};
+        const uniqueKecs = Array.from(new Set(source.map(function (s) { return s.kecamatan; }))).sort();
+        const ratePool = [1.0, 0.92, 0.85, 0.78, 0.72, 0.65, 0.58, 0.45, 0.35];
+        uniqueKecs.forEach(function (k, idx) {
+          kecRates[k] = ratePool[idx % ratePool.length];
+        });
+
+        let qIdx = 0;
+
+        return source.map(function (s, i) {
+          const fillRate = kecRates[s.kecamatan] != null ? kecRates[s.kecamatan] : 0.7;
+          const submitted = rand() < fillRate;
+          if (!submitted) {
+            return {
+              npsn: s.npsn,
+              namaSekolah: s.namaSekolah,
+              kecamatan: s.kecamatan,
+              sudahMengisi: false,
+              waktu: "",
+              namaPengisi: "",
+              jabatan: "",
+              statusBelanja: "",
+              statusBarang: "",
+              statusPembayaran: "",
+              kendala: "",
+              pertanyaan: ""
+            };
+          }
+
+          const namaPengisi =
+            namaDepan[Math.floor(rand() * namaDepan.length)] +
+            " " +
+            namaBelakang[Math.floor(rand() * namaBelakang.length)];
+          const jabatan = jabatanList[Math.floor(rand() * jabatanList.length)];
+          const jam = String(8 + Math.floor(rand() * 11)).padStart(2, "0");
+          const mnt = String(Math.floor(rand() * 60)).padStart(2, "0");
+          const waktu = "17 Des 2026, " + jam + "." + mnt + " WIB";
+
+          // Distribusi status yang konsisten secara logika
+          const rBelanja = rand();
+          let statusBelanja;
+          let statusBarang;
+          let statusPembayaran;
+          let kendala;
+
+          if (rBelanja < 0.66) {
+            statusBelanja = "Sudah belanja di SIPLah";
+            const rBarang = rand();
+            if (rBarang < 0.74) {
+              statusBarang = "Sudah diterima";
+              if (rand() < 0.82) {
+                statusPembayaran = "Sudah melakukan pembayaran";
+                kendala = "Tidak ada kendala (sudah tuntas)";
+              } else {
+                statusPembayaran = "Belum melakukan pembayaran";
+                kendala = rand() < 0.65
+                  ? "Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI"
+                  : "Salah email/HP Kepala Sekolah/Bendahara";
+              }
+            } else {
+              statusBarang = "Masih proses pengiriman";
+              statusPembayaran = "Belum melakukan pembayaran";
+              kendala = "Barang belum tiba";
+            }
+          } else if (rBelanja < 0.86) {
+            statusBelanja = "Masih proses pemilihan/pemesanan di SIPLah";
+            statusBarang = "Belum dikirim / Belum belanja";
+            statusPembayaran = "Belum melakukan pembayaran";
+            kendala = rand() < 0.72
+              ? "Kendala pemesanan/penyedia di SIPLah"
+              : lainnyaDetail[i % lainnyaDetail.length];
+          } else {
+            statusBelanja = "Belum melakukan belanja di SIPLah";
+            statusBarang = "Belum dikirim / Belum belanja";
+            statusPembayaran = "Belum melakukan pembayaran";
+            const rK = rand();
+            if (rK < 0.5) {
+              kendala = "Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI";
+            } else if (rK < 0.8) {
+              kendala = "Salah email/HP Kepala Sekolah/Bendahara";
+            } else {
+              kendala = lainnyaDetail[i % lainnyaDetail.length];
+            }
+          }
+
+          let pertanyaan = "";
+          if (qIdx < pertanyaanList.length && i % Math.max(1, Math.floor(source.length / 16)) === 2) {
+            pertanyaan = pertanyaanList[qIdx++];
+          }
+
+          return {
+            npsn: s.npsn,
+            namaSekolah: s.namaSekolah,
+            kecamatan: s.kecamatan,
+            sudahMengisi: true,
+            waktu: waktu,
+            namaPengisi: namaPengisi,
+            jabatan: jabatan,
+            statusBelanja: statusBelanja,
+            statusBarang: statusBarang,
+            statusPembayaran: statusPembayaran,
+            kendala: kendala,
+            pertanyaan: pertanyaan
+          };
+        });
+      }
+
+      function activateDemoData() {
+        isDemoMode = true;
+        allSchools = buildDummySchools(liveSchools);
+        const sudah = allSchools.filter(function (s) { return s.sudahMengisi; }).length;
+        lastUpdatedEl.textContent = "Pratinjau Data Dummy (" + fmtNum(sudah) + " / " + fmtNum(allSchools.length) + " sekolah)";
+        modeBadgeEl.textContent = "• Simulasi Browser (Sheets tidak berubah)";
+        showNotice(
+          "<strong>Mode Pratinjau Data Dummy Aktif</strong>" +
+          "Grafik di bawah menampilkan simulasi isian dummy dari <strong>" + fmtNum(allSchools.length) +
+          " sekolah</strong> agar Anda bisa mengecek tampilan grafik. Data asli di Google Sheets <strong>tidak berubah</strong>. " +
+          "Klik <strong>Kembali ke Data Live</strong> kapan saja untuk melihat data sebenarnya."
+        );
+        syncDemoButtonUI();
+      }
+
+      function deactivateDemoData() {
+        isDemoMode = false;
+        allSchools = liveSchools;
+        showNotice("");
+        lastUpdatedEl.textContent = IS_LIVE_BACKEND ? ("Diperbarui: " + liveUpdatedAt) : liveUpdatedAt;
+        modeBadgeEl.textContent = IS_LIVE_BACKEND ? "• Google Sheets Live" : "";
+        syncDemoButtonUI();
+      }
+
+      function populateKecamatanDropdown() {
+        const prev = selectedKecamatan;
+        const set = new Set();
+        allSchools.forEach(function (s) {
+          if (s.kecamatan) set.add(s.kecamatan);
+        });
+        const sorted = Array.from(set).sort(function (a, b) {
+          return a.localeCompare(b, "id");
+        });
+
+        filterKecamatanEl.innerHTML = '<option value="">Semua Kecamatan (' + sorted.length + ')</option>';
+        sorted.forEach(function (kec) {
+          const opt = document.createElement("option");
+          opt.value = kec;
+          opt.textContent = kec;
+          filterKecamatanEl.appendChild(opt);
+        });
+
+        if (prev && set.has(prev)) {
+          filterKecamatanEl.value = prev;
+        } else {
+          selectedKecamatan = "";
+          filterKecamatanEl.value = "";
+        }
+      }
+
+      function getScopedSchools() {
+        if (!selectedKecamatan) return allSchools;
+        return allSchools.filter(function (s) {
+          return s.kecamatan === selectedKecamatan;
+        });
+      }
+
+      // ============================================================
+      // SVG DONUT CHART RENDERER (RINGAN, TAJAM, ZERO DEPENDENCY)
+      // ============================================================
+      function renderDonut(containerId, segments, centerVal, centerLbl) {
+        const el = document.getElementById(containerId);
+        const total = segments.reduce(function (acc, seg) { return acc + seg.value; }, 0);
+        const r = 52;
+        const c = 2 * Math.PI * r;
+        let offset = 0;
+
+        let circles =
+          '<circle cx="72" cy="72" r="' + r + '" fill="none" stroke="#EEF2F6" stroke-width="18"></circle>';
+
+        if (total > 0) {
+          segments.forEach(function (seg) {
+            if (seg.value <= 0) return;
+            const dash = (seg.value / total) * c;
+            circles +=
+              '<circle cx="72" cy="72" r="' + r + '" fill="none" stroke="' + seg.color + '" ' +
+              'stroke-width="18" stroke-dasharray="' + dash.toFixed(2) + " " + c.toFixed(2) + '" ' +
+              'stroke-dashoffset="' + (-offset).toFixed(2) + '"></circle>';
+            offset += dash;
+          });
+        }
+
+        const legendHtml = segments
+          .map(function (seg) {
+            const p = pct(seg.value, total);
+            return (
+              '<div class="legend-row">' +
+                '<div class="legend-left">' +
+                  '<span class="legend-dot" style="background:' + seg.color + '"></span>' +
+                  '<span class="legend-text">' + escapeHtml(seg.label) + "</span>" +
+                "</div>" +
+                '<div class="legend-val">' +
+                  fmtNum(seg.value) +
+                  "<span>" + fmtPct(p) + "</span>" +
+                "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        el.innerHTML =
+          '<div class="donut-wrap">' +
+            '<svg class="donut-svg" viewBox="0 0 144 144" role="img" aria-label="' + escapeHtml(centerLbl) + '">' +
+              circles +
+            "</svg>" +
+            '<div class="donut-center">' +
+              '<div class="donut-center-val">' + escapeHtml(centerVal) + "</div>" +
+              '<div class="donut-center-lbl">' + escapeHtml(centerLbl) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="donut-legend">' + legendHtml + "</div>";
+      }
+
+      // ============================================================
+      // RENDER SEMUA KOMPONEN
+      // ============================================================
+      function renderAll() {
+        btnClearScope.classList.toggle("hidden", !selectedKecamatan);
+
+        const scoped = getScopedSchools();
+        const submitted = scoped.filter(function (s) { return s.sudahMengisi; });
+        const questions = submitted.filter(function (s) { return s.pertanyaan && s.pertanyaan !== "-"; });
+
+        navCountSchools.textContent = fmtNum(scoped.length);
+        navCountQuestions.textContent = fmtNum(questions.length);
+
+        renderKPIs(scoped, submitted);
+        renderDonuts(scoped, submitted);
+        renderKendalaChart(submitted);
+        renderKecamatanChart();
+        renderSchoolTable(scoped);
+        renderQuestions(questions);
+      }
+
+      function renderKPIs(scoped, submitted) {
+        const total = scoped.length;
+        const sudah = submitted.length;
+        const belum = Math.max(0, total - sudah);
+
+        const sudahBelanja = submitted.filter(function (s) { return s.statusBelanja === "Sudah belanja di SIPLah"; }).length;
+        const barangDiterima = submitted.filter(function (s) { return s.statusBarang === "Sudah diterima"; }).length;
+        const tuntas = submitted.filter(isTuntas).length;
+        const adaKendala = submitted.filter(hasKendala).length;
+
+        document.getElementById("kpiPengisian").textContent = fmtNum(sudah);
+        document.getElementById("kpiPengisianPct").textContent = fmtPct(pct(sudah, total));
+        document.getElementById("kpiPengisianSub").textContent =
+          "dari " + fmtNum(total) + " sasaran • " + fmtNum(belum) + " belum";
+
+        document.getElementById("kpiBelanja").textContent = fmtNum(sudahBelanja);
+        document.getElementById("kpiBelanjaPct").textContent = fmtPct(pct(sudahBelanja, sudah));
+        document.getElementById("kpiBelanjaSub").textContent = "dari " + fmtNum(sudah) + " sekolah pengisi";
+
+        document.getElementById("kpiBarang").textContent = fmtNum(barangDiterima);
+        document.getElementById("kpiBarangPct").textContent = fmtPct(pct(barangDiterima, sudah));
+        document.getElementById("kpiBarangSub").textContent = "dari " + fmtNum(sudah) + " sekolah pengisi";
+
+        document.getElementById("kpiTuntas").textContent = fmtNum(tuntas);
+        document.getElementById("kpiTuntasPct").textContent = fmtPct(pct(tuntas, sudah));
+        document.getElementById("kpiTuntasSub").textContent = fmtNum(adaKendala) + " sekolah memiliki kendala";
+      }
+
+      function renderDonuts(scoped, submitted) {
+        const total = scoped.length;
+        const sudah = submitted.length;
+        const belum = Math.max(0, total - sudah);
+
+        renderDonut(
+          "donutPengisian",
+          [
+            { label: "Sudah mengisi", value: sudah, color: COLORS.navy },
+            { label: "Belum mengisi", value: belum, color: COLORS.gray }
+          ],
+          fmtPct(pct(sudah, total)),
+          "Sudah Isi"
+        );
+
+        const belanjaSegs = BELANJA_OPTS.map(function (o) {
+          return {
+            label: o.label,
+            color: o.color,
+            value: submitted.filter(function (s) { return s.statusBelanja === o.key; }).length
+          };
+        });
+        renderDonut(
+          "donutBelanja",
+          belanjaSegs,
+          fmtPct(pct(belanjaSegs[0].value, sudah)),
+          "Sudah Belanja"
+        );
+
+        const barangSegs = BARANG_OPTS.map(function (o) {
+          return {
+            label: o.label,
+            color: o.color,
+            value: submitted.filter(function (s) { return s.statusBarang === o.key; }).length
+          };
+        });
+        renderDonut(
+          "donutBarang",
+          barangSegs,
+          fmtPct(pct(barangSegs[0].value, sudah)),
+          "Diterima"
+        );
+
+        const bayarSegs = BAYAR_OPTS.map(function (o) {
+          return {
+            label: o.label,
+            color: o.color,
+            value: submitted.filter(function (s) { return s.statusPembayaran === o.key; }).length
+          };
+        });
+        renderDonut(
+          "donutBayar",
+          bayarSegs,
+          fmtPct(pct(bayarSegs[0].value, sudah)),
+          "Sudah Bayar"
+        );
+      }
+
+      function renderKendalaChart(submitted) {
+        const total = submitted.length;
+        const el = document.getElementById("chartKendala");
+        el.innerHTML = "";
+
+        KENDALA_OPTS.forEach(function (opt) {
+          const count = submitted.filter(function (s) {
+            return normalizeKendalaCategory(s.kendala) === opt.key;
+          }).length;
+          const p = pct(count, total);
+
+          const div = document.createElement("div");
+          div.className = "hbar-item";
+          div.title = "Klik untuk melihat daftar sekolah dengan kategori ini";
+          div.addEventListener("click", function () {
+            activeTab = opt.key === "Tidak ada kendala (sudah tuntas)" ? "submitted" : "kendala";
+            selectedKendala = opt.key;
+            filterKendalaEl.value = opt.key;
+            currentPage = 1;
+            syncTabsUI();
+            switchView("schools");
+            renderSchoolTable(getScopedSchools());
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          div.innerHTML =
+            '<div class="hbar-head">' +
+              '<span class="hbar-label">' + escapeHtml(opt.label) + "</span>" +
+              '<span class="hbar-num">' + fmtNum(count) + "<span>(" + fmtPct(p) + ")</span></span>" +
+            "</div>" +
+            '<div class="hbar-track">' +
+              '<div class="hbar-fill" style="width:' + p.toFixed(1) + "%; background:" + opt.color + '"></div>' +
+            "</div>";
+          el.appendChild(div);
+        });
+      }
+
+      function computeKecamatanStats() {
+        const map = {};
+        allSchools.forEach(function (s) {
+          const kec = s.kecamatan || "(Tanpa Kecamatan)";
+          if (!map[kec]) {
+            map[kec] = {
+              kecamatan: kec,
+              total: 0,
+              sudah: 0,
+              belum: 0,
+              sudahBelanja: 0,
+              barangDiterima: 0,
+              sudahBayar: 0,
+              tuntas: 0
+            };
+          }
+          const rec = map[kec];
+          rec.total++;
+          if (s.sudahMengisi) {
+            rec.sudah++;
+            if (s.statusBelanja === "Sudah belanja di SIPLah") rec.sudahBelanja++;
+            if (s.statusBarang === "Sudah diterima") rec.barangDiterima++;
+            if (s.statusPembayaran === "Sudah melakukan pembayaran") rec.sudahBayar++;
+            if (isTuntas(s)) rec.tuntas++;
+          } else {
+            rec.belum++;
+          }
+        });
+
+        const arr = Object.values(map).map(function (r) {
+          r.persen = pct(r.sudah, r.total);
+          return r;
+        });
+
+        arr.sort(function (a, b) {
+          if (sortKecMode === "pctDesc") return b.persen - a.persen || a.kecamatan.localeCompare(b.kecamatan, "id");
+          if (sortKecMode === "pctAsc") return a.persen - b.persen || a.kecamatan.localeCompare(b.kecamatan, "id");
+          if (sortKecMode === "belumDesc") return b.belum - a.belum || a.kecamatan.localeCompare(b.kecamatan, "id");
+          return a.kecamatan.localeCompare(b.kecamatan, "id");
+        });
+
+        return arr;
+      }
+
+      function renderKecamatanChart() {
+        const list = computeKecamatanStats();
+        kecChartGrid.innerHTML = "";
+
+        list.forEach(function (r) {
+          const div = document.createElement("div");
+          div.className = "kec-bar-item" + (selectedKecamatan === r.kecamatan ? " active-item" : "");
+          div.title = "Klik untuk memfilter grafik ke " + r.kecamatan;
+          div.addEventListener("click", function () {
+            selectedKecamatan = selectedKecamatan === r.kecamatan ? "" : r.kecamatan;
+            filterKecamatanEl.value = selectedKecamatan;
+            currentPage = 1;
+            renderAll();
+          });
+
+          const isFull = r.total > 0 && r.sudah === r.total;
+          div.innerHTML =
+            '<div class="kec-bar-top">' +
+              '<span class="kec-bar-name">' + escapeHtml(r.kecamatan) + "</span>" +
+              '<span class="kec-bar-stat"><strong>' + fmtNum(r.sudah) + "/" + fmtNum(r.total) + "</strong> (" + fmtPct(r.persen) + ")</span>" +
+            "</div>" +
+            '<div class="kec-bar-track">' +
+              '<div class="kec-bar-fill' + (isFull ? " full" : "") + '" style="width:' + r.persen.toFixed(1) + '%"></div>' +
+            "</div>";
+
+          kecChartGrid.appendChild(div);
+        });
+      }
+
+      function getFilteredSchools(scoped) {
+        const q = searchQuery.trim().toLowerCase();
+        return scoped.filter(function (s) {
+          if (activeTab === "submitted" && !s.sudahMengisi) return false;
+          if (activeTab === "pending" && s.sudahMengisi) return false;
+          if (activeTab === "kendala" && !hasKendala(s)) return false;
+
+          if (selectedKendala) {
+            if (!s.sudahMengisi) return false;
+            if (normalizeKendalaCategory(s.kendala) !== selectedKendala) return false;
+          }
+
+          if (q) {
+            const hay = [
+              s.npsn,
+              s.namaSekolah,
+              s.kecamatan,
+              s.namaPengisi,
+              s.jabatan,
+              s.kendala
+            ].join(" ").toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function shortBadge(val, map) {
+        if (!val) return '<span class="badge badge-gray">-</span>';
+        const hit = map[val];
+        if (hit) {
+          return '<span class="badge ' + hit.cls + '">' + escapeHtml(hit.text) + "</span>";
+        }
+        return '<span class="badge badge-amber badge-wrap">' + escapeHtml(val) + "</span>";
+      }
+
+      const BELANJA_BADGES = {
+        "Sudah belanja di SIPLah": { text: "Sudah", cls: "badge-green" },
+        "Masih proses pemilihan/pemesanan di SIPLah": { text: "Proses", cls: "badge-amber" },
+        "Belum melakukan belanja di SIPLah": { text: "Belum", cls: "badge-red" }
+      };
+
+      const BARANG_BADGES = {
+        "Sudah diterima": { text: "Diterima", cls: "badge-green" },
+        "Masih proses pengiriman": { text: "Pengiriman", cls: "badge-amber" },
+        "Belum dikirim / Belum belanja": { text: "Belum", cls: "badge-red" }
+      };
+
+      const BAYAR_BADGES = {
+        "Sudah melakukan pembayaran": { text: "Sudah", cls: "badge-green" },
+        "Belum melakukan pembayaran": { text: "Belum", cls: "badge-red" }
+      };
+
+      function renderSchoolTable(scoped) {
+        const submittedCount = scoped.filter(function (s) { return s.sudahMengisi; }).length;
+        const pendingCount = scoped.length - submittedCount;
+        const kendalaCount = scoped.filter(hasKendala).length;
+
+        document.getElementById("tabCountAll").textContent = fmtNum(scoped.length);
+        document.getElementById("tabCountSubmitted").textContent = fmtNum(submittedCount);
+        document.getElementById("tabCountPending").textContent = fmtNum(pendingCount);
+        document.getElementById("tabCountKendala").textContent = fmtNum(kendalaCount);
+
+        const filtered = getFilteredSchools(scoped);
+        const totalItems = filtered.length;
+        const perPage = pageSize === "all" ? Math.max(1, totalItems) : Number(pageSize);
+        const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * perPage;
+        const slice = filtered.slice(startIdx, startIdx + perPage);
+
+        schoolTableBody.innerHTML = "";
+        if (slice.length === 0) {
+          schoolTableBody.innerHTML =
+            '<tr><td colspan="7" class="empty-state">Tidak ada sekolah yang sesuai dengan filter saat ini.</td></tr>';
+        } else {
+          slice.forEach(function (s, idx) {
+            const tr = document.createElement("tr");
+            const kendalaHtml = !s.kendala
+              ? '<span class="badge badge-gray">-</span>'
+              : isTuntas(s)
+              ? '<span class="badge badge-green">Tuntas</span>'
+              : '<span class="badge badge-amber badge-wrap">' + escapeHtml(s.kendala) + "</span>";
+
+            tr.innerHTML =
+              '<td style="text-align:center; color:var(--muted);">' + (startIdx + idx + 1) + "</td>" +
+              "<td>" +
+                '<div class="school-title">' + escapeHtml(s.namaSekolah) + "</div>" +
+                '<div class="school-meta">' + escapeHtml(s.npsn) + " &bull; " + escapeHtml(s.kecamatan) +
+                (s.sudahMengisi && s.namaPengisi ? " &bull; " + escapeHtml(s.namaPengisi) : "") +
+                "</div>" +
+              "</td>" +
+              "<td>" +
+                (s.sudahMengisi
+                  ? '<span class="badge badge-green">Sudah</span>'
+                  : '<span class="badge badge-gray">Belum</span>') +
+              "</td>" +
+              "<td>" + shortBadge(s.statusBelanja, BELANJA_BADGES) + "</td>" +
+              "<td>" + shortBadge(s.statusBarang, BARANG_BADGES) + "</td>" +
+              "<td>" + shortBadge(s.statusPembayaran, BAYAR_BADGES) + "</td>" +
+              "<td>" + kendalaHtml + "</td>";
+            schoolTableBody.appendChild(tr);
+          });
+        }
+
+        const shownFrom = totalItems === 0 ? 0 : startIdx + 1;
+        const shownTo = Math.min(totalItems, startIdx + slice.length);
+        paginationInfo.textContent =
+          "Menampilkan " + fmtNum(shownFrom) + "–" + fmtNum(shownTo) + " dari " + fmtNum(totalItems) + " sekolah";
+        pageIndicator.textContent = currentPage + " / " + totalPages;
+        btnPrevPage.disabled = currentPage <= 1;
+        btnNextPage.disabled = currentPage >= totalPages;
+      }
+
+      function renderQuestions(questions) {
+        questionsContainer.innerHTML = "";
+        if (questions.length === 0) {
+          questionsContainer.innerHTML =
+            '<div class="empty-state">Belum ada pertanyaan sesi diskusi yang masuk' +
+            (selectedKecamatan ? " di " + escapeHtml(selectedKecamatan) : "") +
+            ".</div>";
+          return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "questions-list";
+        questions.forEach(function (s) {
+          const item = document.createElement("article");
+          item.className = "question-card";
+          item.innerHTML =
+            '<div class="question-top">' +
+              "<div>" +
+                '<div class="question-school">' + escapeHtml(s.namaSekolah) + "</div>" +
+                '<div class="question-meta">' + escapeHtml(s.kecamatan) + " &bull; NPSN " + escapeHtml(s.npsn) + "</div>" +
+              "</div>" +
+              '<span class="badge ' + (isTuntas(s) ? "badge-green" : "badge-amber") + ' badge-wrap">' + escapeHtml(s.kendala || "-") + "</span>" +
+            "</div>" +
+            '<div class="question-body">' + escapeHtml(s.pertanyaan) + "</div>" +
+            '<div class="question-foot">' +
+              "<span>Pengisi: <strong>" + escapeHtml(s.namaPengisi || "-") + "</strong>" + (s.jabatan ? " (" + escapeHtml(s.jabatan) + ")" : "") + "</span>" +
+              "<span>" + escapeHtml(s.waktu || "-") + "</span>" +
+            "</div>";
+          list.appendChild(item);
+        });
+        questionsContainer.appendChild(list);
+      }
+
+      function syncTabsUI() {
+        statusTabs.querySelectorAll(".sub-tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.tab === activeTab);
+        });
+      }
+
+      // ============================================================
+      // EKSPOR CSV
+      // ============================================================
+      function csvCell(val) {
+        let str = String(val == null ? "" : val);
+        if (/^[=+\-@]/.test(str)) str = "'" + str;
+        if (/[",\r\n]/.test(str)) return '"' + str.replace(/"/g, '""') + '"';
+        return str;
+      }
+
+      function downloadCsv(filename, headers, rows) {
+        const lines = [headers.map(csvCell).join(",")];
+        rows.forEach(function (r) { lines.push(r.map(csvCell).join(",")); });
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function todayStamp() {
+        const d = new Date();
+        return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      }
+
+      // ============================================================
+      // EVENT LISTENERS
+      // ============================================================
+      mainViewTabs.querySelectorAll(".view-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      btnToggleDemo.addEventListener("click", function () {
+        if (isDemoMode) {
+          deactivateDemoData();
+        } else {
+          activateDemoData();
+        }
+        currentPage = 1;
+        populateKecamatanDropdown();
+        renderAll();
+      });
+
+      btnRefresh.addEventListener("click", fetchDashboardData);
+
+      chkAutoRefresh.addEventListener("change", function () {
+        if (autoRefreshTimer) {
+          clearInterval(autoRefreshTimer);
+          autoRefreshTimer = null;
+        }
+        if (this.checked) {
+          autoRefreshTimer = setInterval(fetchDashboardData, AUTO_REFRESH_MS);
+        }
+      });
+
+      filterKecamatanEl.addEventListener("change", function () {
+        selectedKecamatan = this.value;
+        currentPage = 1;
+        renderAll();
+      });
+
+      btnClearScope.addEventListener("click", function () {
+        selectedKecamatan = "";
+        filterKecamatanEl.value = "";
+        currentPage = 1;
+        renderAll();
+      });
+
+      sortKecamatanEl.addEventListener("change", function () {
+        sortKecMode = this.value;
+        renderKecamatanChart();
+      });
+
+      statusTabs.querySelectorAll(".sub-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTab = this.dataset.tab;
+          if (activeTab === "pending") {
+            selectedKendala = "";
+            filterKendalaEl.value = "";
+          }
+          currentPage = 1;
+          syncTabsUI();
+          renderSchoolTable(getScopedSchools());
+        });
+      });
+
+      searchInput.addEventListener("input", function () {
+        searchQuery = this.value;
+        currentPage = 1;
+        renderSchoolTable(getScopedSchools());
+      });
+
+      filterKendalaEl.addEventListener("change", function () {
+        selectedKendala = this.value;
+        if (selectedKendala && activeTab === "pending") {
+          activeTab = "all";
+          syncTabsUI();
+        }
+        currentPage = 1;
+        renderSchoolTable(getScopedSchools());
+      });
+
+      pageSizeSelect.addEventListener("change", function () {
+        pageSize = this.value === "all" ? "all" : Number(this.value);
+        currentPage = 1;
+        renderSchoolTable(getScopedSchools());
+      });
+
+      btnPrevPage.addEventListener("click", function () {
+        if (currentPage > 1) {
+          currentPage--;
+          renderSchoolTable(getScopedSchools());
+        }
+      });
+
+      btnNextPage.addEventListener("click", function () {
+        currentPage++;
+        renderSchoolTable(getScopedSchools());
+      });
+
+      btnExportKecCsv.addEventListener("click", function () {
+        const list = computeKecamatanStats();
+        downloadCsv(
+          "rekap_kecamatan_simenulis_2026_" + todayStamp() + ".csv",
+          ["No", "Kecamatan", "Sasaran", "Sudah Mengisi", "Belum Mengisi", "Progres (%)", "Sudah Belanja SIPLah", "Barang Sudah Diterima", "Sudah Pembayaran", "Tuntas Tanpa Kendala"],
+          list.map(function (r, idx) {
+            return [idx + 1, r.kecamatan, r.total, r.sudah, r.belum, r.persen.toFixed(1), r.sudahBelanja, r.barangDiterima, r.sudahBayar, r.tuntas];
+          })
+        );
+      });
+
+      btnExportSchoolsCsv.addEventListener("click", function () {
+        const filtered = getFilteredSchools(getScopedSchools());
+        downloadCsv(
+          "detail_sekolah_simenulis_2026_" + todayStamp() + ".csv",
+          ["No", "NPSN", "Nama Sekolah", "Kecamatan", "Status Pengisian", "Waktu Pengiriman", "Nama Pengisi", "Jabatan", "Status Belanja SIPLah", "Status Penerimaan Barang", "Status Pembayaran", "Kendala Utama", "Pertanyaan untuk Sesi Diskusi"],
+          filtered.map(function (s, idx) {
+            return [
+              idx + 1, s.npsn, s.namaSekolah, s.kecamatan,
+              s.sudahMengisi ? "Sudah Mengisi" : "Belum Mengisi",
+              s.waktu || "", s.namaPengisi || "", s.jabatan || "",
+              s.statusBelanja || "", s.statusBarang || "", s.statusPembayaran || "",
+              s.kendala || "", s.pertanyaan || ""
+            ];
+          })
+        );
+      });
+
+      fetchDashboardData();
+    })();
+  </script>
+</body>
+</html>

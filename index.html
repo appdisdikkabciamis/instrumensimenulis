@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instrumen Pemantauan Progres Penyelesaian Bantuan Pemerintah Sarana Keterampilan Menulis SD Tahun 2026</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Cpath d='M18 20h28v5H18zm0 11h28v5H18zm0 11h18v5H18z' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='44.5' r='6.5' fill='%2386EFAC'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #152B47;
+      --slate: #334E68;
+      --bg: #F1F5F9;
+      --card-bg: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --success: #15803D;
+      --success-bg: #F0FDF4;
+      --success-border: #86EFAC;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FCD34D;
+      --warn-text: #92400E;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 28px 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .header-card h1 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .header-card p {
+      font-size: 13.5px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    /* Info Banner: Pengisian Cukup 1 Kali per Sekolah */
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+    }
+
+    .info-banner-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .info-banner-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-banner-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+      line-height: 1.35;
+    }
+
+    .info-banner-text {
+      font-size: 13px;
+      font-weight: 400;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* Section Card */
+    .section-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px 22px 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      opacity: 1;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .section-card.is-locked {
+      opacity: 0.62;
+      background-color: #F8FAFC;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #EDF2F7;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .lock-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+      background: #F1F5F9;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .lock-note.hidden {
+      display: none;
+    }
+
+    .locked-area.is-locked {
+      opacity: 0.6;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.field-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .auto-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--slate);
+      background: #E2E8F0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -3px;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      appearance: none;
+    }
+
+    input[readonly] {
+      background-color: #F8FAFC;
+      color: var(--slate);
+      border-color: var(--border-soft);
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    input[readonly]:focus {
+      box-shadow: none;
+      border-color: var(--border-soft);
+    }
+
+    input:disabled,
+    textarea:disabled {
+      background-color: #F1F5F9;
+      color: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .is-invalid {
+      border-color: var(--danger) !important;
+      background-color: var(--danger-bg) !important;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    /* NPSN Lookup Row */
+    .npsn-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .npsn-row input {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    .btn-check,
+    .btn-change {
+      flex-shrink: 0;
+      min-width: 126px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-check {
+      border: none;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-check:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-check:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-change {
+      border: 1px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .btn-change:hover {
+      background: var(--info-bg);
+    }
+
+    /* Demo Chips (hanya tampil saat mode simulasi / belum isi config.js) */
+    .demo-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-chip:hover {
+      background: var(--info-bg);
+      border-color: var(--navy);
+    }
+
+    /* Status Boxes */
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-loading {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .status-loading.show {
+      display: flex;
+    }
+
+    .status-found {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .status-found-detail {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #166534;
+    }
+
+    .status-notfound,
+    .status-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .status-duplicate {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FEF2F2 100%);
+      border: 1.5px solid #F59E0B;
+      color: #7C2D12;
+    }
+
+    .dup-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #991B1B;
+      margin-bottom: 4px;
+    }
+
+    .dup-detail {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .dup-detail div {
+      padding: 2px 0;
+    }
+
+    /* Submit-level error banner */
+    .submit-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .submit-error.show {
+      display: block;
+    }
+
+    /* Radio & Checkbox Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .options-inline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 13.5px;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: #94A3B8;
+      background: #F8FAFC;
+    }
+
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-card.checked,
+    .option-card:has(input:checked) {
+      border-color: var(--navy);
+      background: #F0F5FA;
+      font-weight: 500;
+    }
+
+    .option-card.opt-success.checked,
+    .option-card.opt-success:has(input:checked) {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532D;
+    }
+
+    .option-card.opt-success input[type="radio"],
+    .option-card.opt-success input[type="checkbox"] {
+      accent-color: var(--success);
+    }
+
+    .lainnya-wrapper {
+      display: none;
+      margin-top: 8px;
+      padding-left: 27px;
+    }
+
+    .lainnya-wrapper.show {
+      display: block;
+    }
+
+    /* Preview / Unconfigured Info Box */
+    .note-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12.5px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .note-box-text {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .note-box code {
+      background: rgba(146, 64, 14, 0.1);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .btn-link-reset {
+      background: #FFFFFF;
+      color: var(--warn-text);
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-link-reset:hover {
+      background: #FEF3C7;
+    }
+
+    .sim-toast {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .sim-toast.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 22px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      min-width: 170px;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #E2E8F0;
+      color: var(--text);
+    }
+
+    /* Spinners */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .spinner-dark {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(30, 58, 95, 0.2);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-primary.loading .spinner,
+    .btn-check.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Success Screen */
+    .success-card {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 2px solid var(--success-border);
+    }
+
+    .success-card h2 {
+      font-size: 19px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .success-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .summary-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .summary-table td:first-child {
+      width: 38%;
+      background: #F8FAFC;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+
+      .header-card {
+        padding: 22px 18px 20px;
+      }
+
+      .header-card h1 {
+        font-size: 18.5px;
+      }
+
+      .info-banner {
+        padding: 13px 14px;
+      }
+
+      .section-card {
+        padding: 18px 15px 6px;
+      }
+
+      .npsn-row {
+        flex-direction: column;
+      }
+
+      .btn-check,
+      .btn-change {
+        width: 100%;
+      }
+
+      .form-row,
+      .options-inline {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .form-row {
+        gap: 0;
+      }
+
+      .note-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-link-reset {
+        width: 100%;
+        text-align: center;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+      }
+
+      .summary-table td:first-child {
+        width: 44%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header Card -->
+    <header class="header-card">
+      <h1>Instrumen Pemantauan Progres Penyelesaian Bantuan Pemerintah Sarana Keterampilan Menulis SD Tahun 2026</h1>
+      <p>
+        Mohon diisi oleh perwakilan sekolah sebelum acara dimulai sebagai bahan pemetaan progres belanja, penerimaan
+        barang, pembayaran, dan kendala pelaksanaan bantuan.
+      </p>
+    </header>
+
+    <!-- Info Banner: Pengisian Cukup 1 Kali per Sekolah -->
+    <div class="info-banner" role="note" aria-label="Informasi pengisian formulir">
+      <div class="info-banner-icon" aria-hidden="true">i</div>
+      <div class="info-banner-content">
+        <div class="info-banner-title">Pengisian Cukup 1 Kali per Sekolah</div>
+        <div class="info-banner-text">
+          Cukup masukkan 8 digit NPSN terlebih dahulu; Nama Sekolah dan Kecamatan akan terisi otomatis. Jika sekolah
+          sudah pernah mengirim data, sistem akan menolak pengiriman ulang.
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Form -->
+    <form id="simenulisForm" novalidate>
+      <!-- Bagian 1: Identitas Satuan Pendidikan -->
+      <section class="section-card" id="section1">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">1</div>
+            <h2>Identitas Satuan Pendidikan</h2>
+          </div>
+        </div>
+
+        <div class="form-group" data-field="npsn">
+          <label class="field-label" for="npsn">Verifikasi NPSN Sekolah <span class="req">*</span></label>
+          <span class="field-hint">Masukkan 8 digit angka NPSN lalu tekan tombol Cek NPSN atau tombol Enter.</span>
+          <div class="npsn-row">
+            <input type="text" id="npsn" name="npsn" inputmode="numeric" maxlength="8" placeholder="Contoh: 20200001"
+              autocomplete="off" required />
+            <button type="button" class="btn-check" id="btnCekNpsn">
+              <span class="spinner"></span>
+              <span id="btnCekNpsnText">Cek NPSN</span>
+            </button>
+            <button type="button" class="btn-change hidden" id="btnGantiNpsn">Ganti NPSN</button>
+          </div>
+          <div class="error-msg">Masukkan 8 digit angka NPSN yang valid.</div>
+
+          <!-- Chip Contoh Uji Coba Lokal (otomatis tersembunyi jika GAS_WEBAPP_URL sudah diisi) -->
+          <div class="demo-row" id="demoRow">
+            <span>Contoh uji coba:</span>
+            <button type="button" class="demo-chip" data-npsn="20200001">20200001</button>
+            <button type="button" class="demo-chip" data-npsn="20200002">20200002</button>
+            <button type="button" class="demo-chip" data-npsn="20200003">20200003</button>
+          </div>
+
+          <!-- Status Hasil Cek NPSN -->
+          <div class="status-box status-loading" id="statusLoading" role="status" aria-live="polite">
+            <span class="spinner-dark"></span>
+            <span>Memeriksa NPSN pada daftar sasaran...</span>
+          </div>
+
+          <div class="status-box status-found" id="statusFound" role="status" aria-live="polite">
+            <div>&#10003; NPSN terverifikasi. Data sekolah ditemukan dan belum pernah mengirim formulir.</div>
+            <div class="status-found-detail" id="foundDetail"></div>
+          </div>
+
+          <div class="status-box status-notfound" id="statusNotFound" role="alert">
+            &#10005; NPSN tidak terdaftar dalam daftar sasaran bantuan. Mohon periksa kembali atau hubungi panitia.
+          </div>
+
+          <div class="status-box status-error" id="statusError" role="alert"></div>
+
+          <div class="status-box status-duplicate" id="statusDuplicate" role="alert">
+            <div class="dup-title">&#9888; Sekolah ini sudah pernah mengisi formulir!</div>
+            <div>Setiap sekolah hanya diperbolehkan mengirim data 1 kali. Formulir tetap terkunci untuk mencegah data
+              ganda.</div>
+            <div class="dup-detail" id="dupDetail"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label" for="namaSekolah">
+              Nama Sekolah
+              <span class="auto-badge">Otomatis</span>
+            </label>
+            <input type="text" id="namaSekolah" name="namaSekolah" placeholder="Terisi otomatis setelah Cek NPSN"
+              readonly />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="kecamatan">
+              Kecamatan
+              <span class="auto-badge">Otomatis</span>
+            </label>
+            <input type="text" id="kecamatan" name="kecamatan" placeholder="Terisi otomatis setelah Cek NPSN"
+              readonly />
+          </div>
+        </div>
+
+        <div class="lock-note" id="lockNote1">
+          <span>&#128274;</span>
+          <span>Verifikasi NPSN terlebih dahulu untuk membuka kolom identitas pengisi.</span>
+        </div>
+
+        <div class="locked-area is-locked" id="perwakilanFields">
+          <div class="form-row">
+            <div class="form-group" data-field="namaPengisi">
+              <label class="field-label" for="namaPengisi">Nama Pengisi <span class="req">*</span></label>
+              <input type="text" id="namaPengisi" name="namaPengisi" placeholder="Nama lengkap perwakilan sekolah"
+                required disabled />
+              <div class="error-msg">Nama pengisi wajib diisi.</div>
+            </div>
+
+            <div class="form-group" data-field="noWa">
+              <label class="field-label" for="noWa">Nomor WhatsApp Aktif <span class="req">*</span></label>
+              <input type="tel" id="noWa" name="noWa" inputmode="tel" placeholder="Contoh: 081234567890" required
+                disabled />
+              <div class="error-msg">Masukkan nomor WhatsApp yang valid (10–15 digit angka).</div>
+            </div>
+          </div>
+
+          <div class="form-group" data-field="jabatan">
+            <label class="field-label">Jabatan <span class="req">*</span></label>
+            <div class="options-inline">
+              <label class="option-card">
+                <input type="radio" name="jabatan" value="Kepala Sekolah" required disabled />
+                <span>Kepala Sekolah</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="jabatan" value="Bendahara" disabled />
+                <span>Bendahara</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="jabatan" value="Operator Sekolah" disabled />
+                <span>Operator Sekolah</span>
+              </label>
+            </div>
+            <div class="error-msg">Pilih salah satu jabatan.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Progres Belanja SIPLah, Penerimaan Barang & Pembayaran -->
+      <section class="section-card is-locked" id="section2">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">2</div>
+            <h2>Progres Belanja SIPLah, Penerimaan Barang &amp; Pembayaran</h2>
+          </div>
+        </div>
+
+        <div class="lock-note" id="lockNote2">
+          <span>&#128274;</span>
+          <span>Verifikasi NPSN terlebih dahulu untuk membuka bagian ini.</span>
+        </div>
+
+        <div class="locked-area is-locked" id="section2Fields">
+          <div class="form-group" data-field="statusBelanja">
+            <label class="field-label">Status Belanja melalui SIPLah <span class="req">*</span></label>
+            <div class="options-list">
+              <label class="option-card">
+                <input type="radio" name="statusBelanja" value="Sudah belanja di SIPLah" required disabled />
+                <span>Sudah belanja di SIPLah</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="statusBelanja" value="Masih proses pemilihan/pemesanan di SIPLah" disabled />
+                <span>Masih proses pemilihan/pemesanan di SIPLah</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="statusBelanja" value="Belum melakukan belanja di SIPLah" disabled />
+                <span>Belum melakukan belanja di SIPLah</span>
+              </label>
+            </div>
+            <div class="error-msg">Pilih status belanja melalui SIPLah.</div>
+          </div>
+
+          <div class="form-group" data-field="statusBarang">
+            <label class="field-label">Status Penerimaan Barang <span class="req">*</span></label>
+            <div class="options-list">
+              <label class="option-card">
+                <input type="radio" name="statusBarang" value="Sudah diterima" required disabled />
+                <span>Sudah diterima</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="statusBarang" value="Masih proses pengiriman" disabled />
+                <span>Masih proses pengiriman</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="statusBarang" value="Belum dikirim / Belum belanja" disabled />
+                <span>Belum dikirim / Belum belanja</span>
+              </label>
+            </div>
+            <div class="error-msg">Pilih status penerimaan barang.</div>
+          </div>
+
+          <div class="form-group" data-field="statusPembayaran">
+            <label class="field-label">Status Pembayaran ke Penyedia <span class="req">*</span></label>
+            <div class="options-list">
+              <label class="option-card">
+                <input type="radio" name="statusPembayaran" value="Sudah melakukan pembayaran" required disabled />
+                <span>Sudah melakukan pembayaran</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="statusPembayaran" value="Belum melakukan pembayaran" disabled />
+                <span>Belum melakukan pembayaran</span>
+              </label>
+            </div>
+            <div class="error-msg">Pilih status pembayaran ke penyedia.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Kendala & Pertanyaan -->
+      <section class="section-card is-locked" id="section3">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-num">3</div>
+            <h2>Kendala &amp; Pertanyaan</h2>
+          </div>
+        </div>
+
+        <div class="lock-note" id="lockNote3">
+          <span>&#128274;</span>
+          <span>Verifikasi NPSN terlebih dahulu untuk membuka bagian ini.</span>
+        </div>
+
+        <div class="locked-area is-locked" id="section3Fields">
+          <div class="form-group" data-field="kendala">
+            <label class="field-label">Kendala yang Dihadapi Saat Ini <span class="req">*</span></label>
+            <span class="field-hint">Pilih satu kendala utama yang paling dihadapi saat ini.</span>
+            <div class="options-list">
+              <label class="option-card opt-success">
+                <input type="radio" id="kendalaTidakAda" name="kendala" value="Tidak ada kendala (sudah tuntas)"
+                  required disabled />
+                <span>Tidak ada kendala (sudah tuntas)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="kendala"
+                  value="Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI" disabled />
+                <span>Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="kendala" value="Salah email/HP Kepala Sekolah/Bendahara" disabled />
+                <span>Salah email/HP Kepala Sekolah/Bendahara</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="kendala" value="Kendala pemesanan/penyedia di SIPLah" disabled />
+                <span>Kendala pemesanan/penyedia di SIPLah</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="kendala" value="Barang belum tiba" disabled />
+                <span>Barang belum tiba</span>
+              </label>
+              <div>
+                <label class="option-card">
+                  <input type="radio" id="kendalaLainnya" name="kendala" value="Lainnya" disabled />
+                  <span>Lainnya...</span>
+                </label>
+                <div class="lainnya-wrapper" id="lainnyaWrapper">
+                  <input type="text" id="kendalaLainnyaText" name="kendalaLainnyaText"
+                    placeholder="Sebutkan kendala lainnya..." disabled />
+                </div>
+              </div>
+            </div>
+            <div class="error-msg">Pilih salah satu kondisi/kendala.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="uraianKendala">Pertanyaan untuk Sesi Diskusi</label>
+            <span class="field-hint">Opsional — tuliskan pertanyaan yang ingin dibahas saat sesi diskusi.</span>
+            <textarea id="uraianKendala" name="uraianKendala" disabled></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kotak Info Mode Simulasi (otomatis tersembunyi jika GAS_WEBAPP_URL di config.js sudah diisi) -->
+      <div class="note-box" id="simNoteBox">
+        <div class="note-box-text">
+          <strong>Mode Simulasi Lokal:</strong> URL Google Apps Script belum diisi di <code>config.js</code>. Data
+          sementara disimpan di browser (<code>localStorage</code>) untuk uji coba.
+        </div>
+        <button type="button" class="btn-link-reset" id="btnResetSimulasi">Reset Riwayat Simulasi</button>
+      </div>
+      <div class="sim-toast" id="simToast">&#10003; Riwayat simulasi berhasil dibersihkan. Semua contoh NPSN dapat diuji
+        ulang.</div>
+
+      <!-- Pesan Error Pengiriman -->
+      <div class="submit-error" id="submitError" role="alert"></div>
+
+      <!-- Tombol Aksi -->
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btnReset">Isi Ulang</button>
+        <button type="submit" class="btn btn-primary" id="btnSubmit" disabled>
+          <span class="spinner"></span>
+          <span id="btnSubmitText">Kirim Data</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Halaman Konfirmasi / Ringkasan Sukses -->
+    <section class="success-card" id="successCard">
+      <div class="success-icon">&#10003;</div>
+      <h2 id="successTitle">Data Berhasil Terkirim</h2>
+      <p id="successMsg">Terima kasih telah mengisi Instrumen Pemantauan Progres Penyelesaian Bantuan Pemerintah Sarana
+        Keterampilan Menulis SD Tahun 2026. Berikut ringkasan isian Anda:</p>
+
+      <table class="summary-table" id="summaryTable">
+        <tbody></tbody>
+      </table>
+
+      <button type="button" class="btn btn-primary" id="btnCekLain">Isi Respons Lain</button>
+    </section>
+
+    <footer class="footer">
+      Bidang Pembinaan Sekolah Dasar &bull; 2026
+    </footer>
+  </div>
+
+  <!-- Konfigurasi URL Google Apps Script -->
+  <script src="./config.js"></script>
+
+  <script>
+    (function () {
+      // ============================================================
+      // KONFIGURASI BACKEND GOOGLE SHEETS (APPS SCRIPT WEB APP)
+      // ============================================================
+      const GAS_URL = String(
+        (window.APP_CONFIG && window.APP_CONFIG.GAS_WEBAPP_URL) || ""
+      ).trim();
+
+      const IS_LIVE_BACKEND =
+        /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec(\?.*)?$/i.test(GAS_URL);
+
+      const LOOKUP_TIMEOUT_MS = 20000;
+      const SUBMIT_TIMEOUT_MS = 25000;
+
+      // ============================================================
+      // DATA SIMULASI LOKAL (Hanya aktif bila GAS_WEBAPP_URL kosong)
+      // ============================================================
+      const STORAGE_KEY = "simenulis_sd_2026_submissions";
+
+      const SIMULASI_SEKOLAH = {
+        "20200001": { namaSekolah: "SDN 1 Ciamis", kecamatan: "Ciamis" },
+        "20200002": { namaSekolah: "SDN 1 Kawali", kecamatan: "Kawali" },
+        "20200003": { namaSekolah: "SDN 3 Dewasari", kecamatan: "Cijeungjing" }
+      };
+
+      const memorySubmissions = {};
+
+      function loadSubmissions() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              return Object.assign({}, memorySubmissions, parsed);
+            }
+          }
+        } catch (err) {
+          console.warn("localStorage tidak tersedia, menggunakan memori sementara.", err);
+        }
+        return Object.assign({}, memorySubmissions);
+      }
+
+      function saveSubmissionLocal(npsn, data) {
+        memorySubmissions[npsn] = data;
+        try {
+          const all = loadSubmissions();
+          all[npsn] = data;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (err) {
+          console.warn("Gagal menyimpan ke localStorage.", err);
+        }
+      }
+
+      function clearSubmissionsLocal() {
+        Object.keys(memorySubmissions).forEach(function (k) {
+          delete memorySubmissions[k];
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          console.warn("Gagal menghapus localStorage.", err);
+        }
+      }
+
+      // State aplikasi
+      let npsnVerified = false;
+      let isSubmitting = false;
+      let lookupSeq = 0;
+      let lookupAbortController = null;
+
+      // Referensi elemen DOM
+      const form = document.getElementById("simenulisForm");
+      const npsnInput = document.getElementById("npsn");
+      const btnCekNpsn = document.getElementById("btnCekNpsn");
+      const btnCekNpsnText = document.getElementById("btnCekNpsnText");
+      const btnGantiNpsn = document.getElementById("btnGantiNpsn");
+      const namaSekolahInput = document.getElementById("namaSekolah");
+      const kecamatanInput = document.getElementById("kecamatan");
+
+      const demoRow = document.getElementById("demoRow");
+      const simNoteBox = document.getElementById("simNoteBox");
+      const simToast = document.getElementById("simToast");
+      const btnResetSimulasi = document.getElementById("btnResetSimulasi");
+
+      const statusLoading = document.getElementById("statusLoading");
+      const statusFound = document.getElementById("statusFound");
+      const foundDetail = document.getElementById("foundDetail");
+      const statusNotFound = document.getElementById("statusNotFound");
+      const statusError = document.getElementById("statusError");
+      const statusDuplicate = document.getElementById("statusDuplicate");
+      const dupDetail = document.getElementById("dupDetail");
+      const submitError = document.getElementById("submitError");
+
+      const lockNotes = [
+        document.getElementById("lockNote1"),
+        document.getElementById("lockNote2"),
+        document.getElementById("lockNote3")
+      ];
+      const lockedSections = [
+        document.getElementById("section2"),
+        document.getElementById("section3")
+      ];
+      const lockedAreas = [
+        document.getElementById("perwakilanFields"),
+        document.getElementById("section2Fields"),
+        document.getElementById("section3Fields")
+      ];
+      const gatedInputs = Array.from(
+        document.querySelectorAll(
+          "#perwakilanFields input, #section2Fields input, #section3Fields input, #section3Fields textarea"
+        )
+      );
+
+      const kendalaRadios = Array.from(document.querySelectorAll('input[name="kendala"]'));
+      const kendalaLainnya = document.getElementById("kendalaLainnya");
+      const lainnyaWrapper = document.getElementById("lainnyaWrapper");
+      const kendalaLainnyaText = document.getElementById("kendalaLainnyaText");
+
+      const btnReset = document.getElementById("btnReset");
+      const btnSubmit = document.getElementById("btnSubmit");
+      const btnSubmitText = document.getElementById("btnSubmitText");
+      const btnCekLain = document.getElementById("btnCekLain");
+
+      const successCard = document.getElementById("successCard");
+      const successTitle = document.getElementById("successTitle");
+      const successMsg = document.getElementById("successMsg");
+      const summaryBody = document.querySelector("#summaryTable tbody");
+
+      // Sesuaikan tampilan mode produksi vs simulasi
+      if (IS_LIVE_BACKEND) {
+        demoRow.classList.add("hidden");
+        simNoteBox.classList.add("hidden");
+        simToast.classList.add("hidden");
+        successTitle.textContent = "Data Berhasil Terkirim";
+      } else {
+        successTitle.textContent = "Data Berhasil Terkirim (Mode Simulasi)";
+      }
+
+      // ============================================================
+      // HELPER KOMUNIKASI GOOGLE APPS SCRIPT (CORS-SAFE)
+      // ============================================================
+      async function fetchJsonWithTimeout(url, options, timeoutMs, externalController) {
+        const controller = externalController || new AbortController();
+        const timer = setTimeout(function () {
+          controller.abort();
+        }, timeoutMs);
+
+        try {
+          const response = await fetch(
+            url,
+            Object.assign({}, options, {
+              redirect: "follow",
+              signal: controller.signal
+            })
+          );
+
+          if (!response.ok) {
+            throw new Error("Server merespons dengan status HTTP " + response.status + ".");
+          }
+
+          const text = await response.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (_parseErr) {
+            throw new Error(
+              "Respons server tidak valid. Pastikan Web App Google Apps Script di-deploy dengan akses 'Siapa saja (Anyone)'."
+            );
+          }
+          return data;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            const timeoutError = new Error("Waktu koneksi habis. Periksa jaringan internet Anda lalu coba lagi.");
+            timeoutError.isTimeout = true;
+            throw timeoutError;
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function apiCekNpsn(npsn, controller) {
+        const separator = GAS_URL.indexOf("?") === -1 ? "?" : "&";
+        const url =
+          GAS_URL +
+          separator +
+          "action=cekNpsn&npsn=" +
+          encodeURIComponent(npsn) +
+          "&_t=" +
+          Date.now();
+
+        return fetchJsonWithTimeout(url, { method: "GET" }, LOOKUP_TIMEOUT_MS, controller);
+      }
+
+      function apiSimpanData(payload) {
+        // Menggunakan text/plain agar browser tidak mengirim CORS preflight OPTIONS
+        // yang tidak didukung oleh Google Apps Script Web App.
+        return fetchJsonWithTimeout(
+          GAS_URL,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(Object.assign({ action: "simpanData" }, payload))
+          },
+          SUBMIT_TIMEOUT_MS
+        );
+      }
+
+      function formatWaktuWIB() {
+        const now = new Date();
+        const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        const tgl = String(now.getDate()).padStart(2, "0");
+        const bln = bulan[now.getMonth()];
+        const thn = now.getFullYear();
+        const jam = String(now.getHours()).padStart(2, "0");
+        const mnt = String(now.getMinutes()).padStart(2, "0");
+        return tgl + " " + bln + " " + thn + ", " + jam + "." + mnt + " WIB";
+      }
+
+      function hideAllStatuses() {
+        statusLoading.classList.remove("show");
+        statusFound.classList.remove("show");
+        statusNotFound.classList.remove("show");
+        statusError.classList.remove("show");
+        statusError.textContent = "";
+        statusDuplicate.classList.remove("show");
+        foundDetail.textContent = "";
+      }
+
+      function showSubmitError(msg) {
+        if (!msg) {
+          submitError.textContent = "";
+          submitError.classList.remove("show");
+          return;
+        }
+        submitError.textContent = msg;
+        submitError.classList.add("show");
+        submitError.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function setFormLocked(locked) {
+        npsnVerified = !locked;
+        lockNotes.forEach(function (note) {
+          note.classList.toggle("hidden", !locked);
+        });
+        lockedSections.forEach(function (sec) {
+          sec.classList.toggle("is-locked", locked);
+        });
+        lockedAreas.forEach(function (area) {
+          area.classList.toggle("is-locked", locked);
+        });
+        gatedInputs.forEach(function (el) {
+          el.disabled = locked;
+        });
+        btnSubmit.disabled = locked || isSubmitting;
+      }
+
+      function setNpsnInputLocked(locked) {
+        npsnInput.readOnly = locked;
+        btnCekNpsn.classList.toggle("hidden", locked);
+        btnGantiNpsn.classList.toggle("hidden", !locked);
+      }
+
+      function setFieldError(fieldKey, isError, customMsg) {
+        const group = document.querySelector('.form-group[data-field="' + fieldKey + '"]');
+        if (!group) return;
+        group.classList.toggle("has-error", isError);
+        const inputs = group.querySelectorAll('input[type="text"], input[type="tel"]');
+        inputs.forEach(function (el) {
+          el.classList.toggle("is-invalid", isError);
+        });
+        if (customMsg) {
+          const err = group.querySelector(".error-msg");
+          if (err) err.textContent = customMsg;
+        }
+      }
+
+      function renderDuplicateBanner(info) {
+        dupDetail.innerHTML = "";
+        const rows = [
+          ["Nama Pengisi", info.namaPengisi || "-"],
+          ["Jabatan", info.jabatan || "-"],
+          ["Waktu Pengiriman", info.waktu || "-"]
+        ];
+        rows.forEach(function (pair) {
+          const div = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = pair[0] + ": ";
+          div.appendChild(strong);
+          div.appendChild(document.createTextNode(pair[1]));
+          dupDetail.appendChild(div);
+        });
+      }
+
+      function resetCheckButton() {
+        btnCekNpsn.disabled = false;
+        btnCekNpsn.classList.remove("loading");
+        btnCekNpsnText.textContent = "Cek NPSN";
+      }
+
+      function resetSubmitButton() {
+        isSubmitting = false;
+        btnSubmit.disabled = !npsnVerified;
+        btnSubmit.classList.remove("loading");
+        btnSubmitText.textContent = "Kirim Data";
+      }
+
+      function applyCekResult(res) {
+        resetCheckButton();
+        hideAllStatuses();
+        showSubmitError("");
+
+        if (res && res.ok === false && res.error) {
+          namaSekolahInput.value = "";
+          kecamatanInput.value = "";
+          setNpsnInputLocked(false);
+          setFormLocked(true);
+          statusError.textContent = "✕ " + res.error;
+          statusError.classList.add("show");
+          return;
+        }
+
+        if (!res || !res.found) {
+          namaSekolahInput.value = "";
+          kecamatanInput.value = "";
+          setNpsnInputLocked(false);
+          setFormLocked(true);
+          statusNotFound.classList.add("show");
+          return;
+        }
+
+        namaSekolahInput.value = res.namaSekolah || "";
+        kecamatanInput.value = res.kecamatan || "";
+        setNpsnInputLocked(true);
+
+        if (res.alreadySubmitted) {
+          renderDuplicateBanner(res.submittedInfo || {});
+          statusDuplicate.classList.add("show");
+          setFormLocked(true);
+          return;
+        }
+
+        const kecText = String(res.kecamatan || "").trim();
+        const kecDisplay = kecText
+          ? (/^kec\.?\s/i.test(kecText) ? kecText : "Kec. " + kecText)
+          : "";
+        foundDetail.textContent = kecDisplay ? (res.namaSekolah + " — " + kecDisplay) : res.namaSekolah;
+        statusFound.classList.add("show");
+        setFormLocked(false);
+      }
+
+      function handleCekNpsn() {
+        const npsn = npsnInput.value.replace(/\D/g, "").slice(0, 8);
+        npsnInput.value = npsn;
+
+        if (!/^\d{8}$/.test(npsn)) {
+          setFieldError("npsn", true, "Masukkan 8 digit angka NPSN yang valid.");
+          hideAllStatuses();
+          namaSekolahInput.value = "";
+          kecamatanInput.value = "";
+          setFormLocked(true);
+          return;
+        }
+
+        if (lookupAbortController) {
+          lookupAbortController.abort();
+        }
+
+        setFieldError("npsn", false);
+        showSubmitError("");
+        hideAllStatuses();
+        statusLoading.classList.add("show");
+        btnCekNpsn.disabled = true;
+        btnCekNpsn.classList.add("loading");
+        btnCekNpsnText.textContent = "Mengecek...";
+        setFormLocked(true);
+
+        const seq = ++lookupSeq;
+
+        if (IS_LIVE_BACKEND) {
+          const controller = new AbortController();
+          lookupAbortController = controller;
+
+          apiCekNpsn(npsn, controller)
+            .then(function (res) {
+              if (seq !== lookupSeq) return;
+              lookupAbortController = null;
+              applyCekResult(res);
+            })
+            .catch(function (err) {
+              if (seq !== lookupSeq) return;
+              lookupAbortController = null;
+              resetCheckButton();
+              hideAllStatuses();
+              statusError.textContent =
+                "✕ Gagal memeriksa NPSN: " +
+                (err && err.message ? err.message : "Terjadi gangguan koneksi. Silakan coba lagi.");
+              statusError.classList.add("show");
+            });
+          return;
+        }
+
+        // Fallback simulasi lokal (jika GAS_WEBAPP_URL belum diisi di config.js)
+        setTimeout(function () {
+          if (seq !== lookupSeq) return;
+          const sekolah = SIMULASI_SEKOLAH[npsn];
+          if (!sekolah) {
+            applyCekResult({ found: false });
+            return;
+          }
+          const submissions = loadSubmissions();
+          const existing = submissions[npsn] || null;
+          applyCekResult({
+            found: true,
+            alreadySubmitted: Boolean(existing),
+            namaSekolah: sekolah.namaSekolah,
+            kecamatan: sekolah.kecamatan,
+            submittedInfo: existing
+          });
+        }, 420);
+      }
+
+      // Event input NPSN
+      npsnInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 8);
+        setFieldError("npsn", false);
+        hideAllStatuses();
+      });
+
+      npsnInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!npsnInput.readOnly && !btnCekNpsn.disabled) {
+            handleCekNpsn();
+          }
+        }
+      });
+
+      btnCekNpsn.addEventListener("click", handleCekNpsn);
+
+      btnGantiNpsn.addEventListener("click", function () {
+        resetAll();
+        npsnInput.focus();
+      });
+
+      // Chip contoh uji coba (mode simulasi)
+      document.querySelectorAll(".demo-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (npsnInput.readOnly) {
+            resetAll();
+          }
+          npsnInput.value = this.dataset.npsn;
+          handleCekNpsn();
+        });
+      });
+
+      // Tombol Reset Riwayat Simulasi (mode simulasi)
+      btnResetSimulasi.addEventListener("click", function () {
+        clearSubmissionsLocal();
+        resetAll();
+        simToast.classList.add("show");
+        setTimeout(function () {
+          simToast.classList.remove("show");
+        }, 3500);
+      });
+
+      // Fallback class .checked untuk browser lama tanpa dukungan :has()
+      function syncOptionCards() {
+        document.querySelectorAll(".option-card").forEach(function (card) {
+          const input = card.querySelector("input");
+          card.classList.toggle("checked", Boolean(input && input.checked));
+        });
+      }
+
+      document.querySelectorAll(".option-card input").forEach(function (input) {
+        input.addEventListener("change", syncOptionCards);
+      });
+
+      // Toggle input "Lainnya" untuk pilihan tunggal Kendala
+      kendalaRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          if (kendalaLainnya.checked) {
+            lainnyaWrapper.classList.add("show");
+            kendalaLainnyaText.focus();
+          } else {
+            lainnyaWrapper.classList.remove("show");
+            kendalaLainnyaText.value = "";
+            kendalaLainnyaText.classList.remove("is-invalid");
+          }
+
+          syncOptionCards();
+          setFieldError("kendala", false);
+        });
+      });
+
+      // Bersihkan pesan error saat input diubah
+      ["namaPengisi", "noWa"].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener("input", function () { setFieldError(id, false); });
+        el.addEventListener("change", function () { setFieldError(id, false); });
+      });
+      kendalaLainnyaText.addEventListener("input", function () {
+        kendalaLainnyaText.classList.remove("is-invalid");
+        setFieldError("kendala", false);
+      });
+      ["jabatan", "statusBelanja", "statusBarang", "statusPembayaran"].forEach(function (name) {
+        document.querySelectorAll('input[name="' + name + '"]').forEach(function (el) {
+          el.addEventListener("change", function () { setFieldError(name, false); });
+        });
+      });
+
+      function getRadioValue(name) {
+        const checked = document.querySelector('input[name="' + name + '"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function validateForm() {
+        showSubmitError("");
+
+        if (!npsnVerified) {
+          setFieldError("npsn", true, "Verifikasi NPSN terlebih dahulu sebelum mengirim data.");
+          npsnInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          return false;
+        }
+
+        let valid = true;
+        let firstErrorEl = null;
+
+        function mark(fieldKey, condition, msg) {
+          if (condition) {
+            setFieldError(fieldKey, true, msg);
+            if (!firstErrorEl) {
+              firstErrorEl = document.querySelector('.form-group[data-field="' + fieldKey + '"]');
+            }
+            valid = false;
+          } else {
+            setFieldError(fieldKey, false);
+          }
+        }
+
+        const namaPengisi = document.getElementById("namaPengisi").value.trim();
+        const noWaDigits = document.getElementById("noWa").value.replace(/\D/g, "");
+
+        mark("namaPengisi", !namaPengisi);
+        mark("noWa", !(noWaDigits.length >= 10 && noWaDigits.length <= 15));
+        mark("jabatan", !getRadioValue("jabatan"));
+        mark("statusBelanja", !getRadioValue("statusBelanja"));
+        mark("statusBarang", !getRadioValue("statusBarang"));
+        mark("statusPembayaran", !getRadioValue("statusPembayaran"));
+
+        const selectedKendala = getRadioValue("kendala");
+        const lainnyaVal = kendalaLainnyaText.value.trim();
+        if (!selectedKendala) {
+          mark("kendala", true, "Pilih salah satu kondisi/kendala.");
+        } else if (selectedKendala === "Lainnya" && !lainnyaVal) {
+          kendalaLainnyaText.classList.add("is-invalid");
+          mark("kendala", true, "Mohon isi keterangan pada opsi 'Lainnya'.");
+        } else {
+          kendalaLainnyaText.classList.remove("is-invalid");
+          setFieldError("kendala", false);
+        }
+
+        if (!valid && firstErrorEl) {
+          firstErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        return valid;
+      }
+
+      function buildPayload() {
+        const selectedKendala = getRadioValue("kendala");
+        const kendalaValue =
+          selectedKendala === "Lainnya"
+            ? "Lainnya: " + kendalaLainnyaText.value.trim()
+            : selectedKendala;
+
+        return {
+          namaSekolah: namaSekolahInput.value.trim(),
+          npsn: npsnInput.value.trim(),
+          kecamatan: kecamatanInput.value.trim(),
+          namaPengisi: document.getElementById("namaPengisi").value.trim(),
+          jabatan: getRadioValue("jabatan"),
+          noWa: document.getElementById("noWa").value.trim(),
+          statusBelanja: getRadioValue("statusBelanja"),
+          statusBarang: getRadioValue("statusBarang"),
+          statusPembayaran: getRadioValue("statusPembayaran"),
+          kendala: kendalaValue,
+          uraianKendala: document.getElementById("uraianKendala").value.trim() || "-",
+          waktu: formatWaktuWIB()
+        };
+      }
+
+      function renderSummary(data) {
+        summaryBody.innerHTML = "";
+        const rows = [
+          ["Nama Sekolah", data.namaSekolah],
+          ["NPSN", data.npsn],
+          ["Kecamatan", data.kecamatan],
+          ["Pengisi / Jabatan", data.namaPengisi + " (" + data.jabatan + ")"],
+          ["No. WhatsApp", data.noWa],
+          ["Status Belanja SIPLah", data.statusBelanja],
+          ["Status Penerimaan Barang", data.statusBarang],
+          ["Status Pembayaran", data.statusPembayaran],
+          ["Kendala Saat Ini", data.kendala],
+          ["Pertanyaan untuk Sesi Diskusi", data.uraianKendala],
+          ["Waktu Pengiriman", data.waktu]
+        ];
+
+        rows.forEach(function (pair) {
+          const tr = document.createElement("tr");
+          const tdLabel = document.createElement("td");
+          const tdVal = document.createElement("td");
+          tdLabel.textContent = pair[0];
+          tdVal.textContent = pair[1];
+          tr.appendChild(tdLabel);
+          tr.appendChild(tdVal);
+          summaryBody.appendChild(tr);
+        });
+      }
+
+      function showSuccess(payload) {
+        resetSubmitButton();
+        successMsg.textContent =
+          "Terima kasih telah mengisi Instrumen Pemantauan Progres Penyelesaian Bantuan Pemerintah Sarana Keterampilan Menulis SD Tahun 2026. Berikut ringkasan isian Anda:";
+        renderSummary(payload);
+        form.style.display = "none";
+        successCard.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        lookupSeq++;
+        if (lookupAbortController) {
+          lookupAbortController.abort();
+          lookupAbortController = null;
+        }
+        isSubmitting = false;
+        form.reset();
+        namaSekolahInput.value = "";
+        kecamatanInput.value = "";
+        setNpsnInputLocked(false);
+        hideAllStatuses();
+        showSubmitError("");
+        lainnyaWrapper.classList.remove("show");
+        kendalaLainnyaText.classList.remove("is-invalid");
+        document.querySelectorAll(".form-group").forEach(function (g) { g.classList.remove("has-error"); });
+        document.querySelectorAll(".is-invalid").forEach(function (el) { el.classList.remove("is-invalid"); });
+        resetCheckButton();
+        btnSubmit.classList.remove("loading");
+        btnSubmitText.textContent = "Kirim Data";
+        syncOptionCards();
+        setFormLocked(true);
+      }
+
+      btnReset.addEventListener("click", resetAll);
+
+      btnCekLain.addEventListener("click", function () {
+        resetAll();
+        successCard.style.display = "none";
+        form.style.display = "block";
+        npsnInput.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+        if (!validateForm()) return;
+
+        const payload = buildPayload();
+        isSubmitting = true;
+        btnSubmit.disabled = true;
+        btnSubmit.classList.add("loading");
+        btnSubmitText.textContent = "Mengirim...";
+        showSubmitError("");
+
+        if (IS_LIVE_BACKEND) {
+          apiSimpanData(payload)
+            .then(function (res) {
+              if (res && res.duplicate) {
+                resetSubmitButton();
+                applyCekResult({
+                  found: true,
+                  alreadySubmitted: true,
+                  namaSekolah: (res.namaSekolah || payload.namaSekolah),
+                  kecamatan: (res.kecamatan || payload.kecamatan),
+                  submittedInfo: res.submittedInfo || {}
+                });
+                statusDuplicate.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+              }
+
+              if (!res || !res.ok) {
+                resetSubmitButton();
+                showSubmitError(
+                  "✕ Gagal menyimpan data: " +
+                  (res && res.error ? res.error : "Terjadi kesalahan pada server. Silakan coba lagi.")
+                );
+                return;
+              }
+
+              const confirmedPayload = Object.assign({}, payload, {
+                namaSekolah: res.namaSekolah || payload.namaSekolah,
+                kecamatan: res.kecamatan || payload.kecamatan,
+                waktu: res.waktu || payload.waktu
+              });
+              showSuccess(confirmedPayload);
+            })
+            .catch(function (err) {
+              resetSubmitButton();
+              showSubmitError(
+                "✕ Gagal mengirim data ke Google Sheets: " +
+                (err && err.message ? err.message : "Periksa koneksi internet Anda lalu coba lagi.")
+              );
+            });
+          return;
+        }
+
+        // Fallback simulasi lokal dengan pengecekan ulang duplikat
+        setTimeout(function () {
+          const submissions = loadSubmissions();
+          if (submissions[payload.npsn]) {
+            resetSubmitButton();
+            applyCekResult({
+              found: true,
+              alreadySubmitted: true,
+              namaSekolah: payload.namaSekolah,
+              kecamatan: payload.kecamatan,
+              submittedInfo: submissions[payload.npsn]
+            });
+            statusDuplicate.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+
+          saveSubmissionLocal(payload.npsn, payload);
+          showSuccess(payload);
+        }, 550);
+      });
+    })();
+  </script>
+</body>
+
+</html>
