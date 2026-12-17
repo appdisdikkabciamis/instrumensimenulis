@@ -1143,10 +1143,6 @@
     <header class="header-card">
       <div class="header-top">
         <div class="header-title-wrap">
-          <div class="header-kicker">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Dashboard Rekapitulasi</span>
-          </div>
           <h1>Progres Bantuan Sarana Keterampilan Menulis SD Tahun 2026</h1>
           <div class="header-sub">
             <span id="lastUpdated">Memuat data dari Google Sheets...</span>
@@ -1159,14 +1155,10 @@
             <input type="checkbox" id="chkAutoRefresh" />
             <span>Auto 30 dtk</span>
           </label>
-          <button type="button" class="btn-header" id="btnToggleDemo" title="Pratinjau grafik dengan isian dummy tanpa mengubah Google Sheets">
-            <span id="btnToggleDemoText">Coba Dummy</span>
-          </button>
           <button type="button" class="btn-header" id="btnRefresh">
             <span class="spinner"></span>
             <span id="btnRefreshText">Muat Ulang</span>
           </button>
-          <a href="./index.html" class="btn-header btn-header-solid">Isi Formulir</a>
         </div>
       </div>
     </header>
@@ -1468,10 +1460,7 @@
       ];
 
       // State
-      let liveSchools = [];
-      let liveUpdatedAt = "";
       let allSchools = [];
-      let isDemoMode = /[?&]demo=1(?:&|$)/.test(window.location.search);
       let activeView = "overview";
       let selectedKecamatan = "";
       let activeTab = "all";
@@ -1488,8 +1477,6 @@
       // DOM refs
       const lastUpdatedEl = document.getElementById("lastUpdated");
       const modeBadgeEl = document.getElementById("modeBadge");
-      const btnToggleDemo = document.getElementById("btnToggleDemo");
-      const btnToggleDemoText = document.getElementById("btnToggleDemoText");
       const btnRefresh = document.getElementById("btnRefresh");
       const btnRefreshText = document.getElementById("btnRefreshText");
       const chkAutoRefresh = document.getElementById("chkAutoRefresh");
@@ -1661,17 +1648,9 @@
           }
 
           showNotice("");
-          liveSchools = Array.isArray(data.schools) ? data.schools : [];
-          liveUpdatedAt = data.updatedAt || "-";
-
-          if (isDemoMode) {
-            activateDemoData();
-          } else {
-            allSchools = liveSchools;
-            lastUpdatedEl.textContent = "Diperbarui: " + liveUpdatedAt;
-            modeBadgeEl.textContent = "• Google Sheets Live";
-            syncDemoButtonUI();
-          }
+          allSchools = Array.isArray(data.schools) ? data.schools : [];
+          lastUpdatedEl.textContent = "Diperbarui: " + (data.updatedAt || "-");
+          modeBadgeEl.textContent = "• Google Sheets Live";
 
           populateKecamatanDropdown();
           loadingPanel.classList.add("hidden");
@@ -1706,7 +1685,7 @@
           localMap = {};
         }
 
-        liveSchools = samples.map(function (s) {
+        allSchools = samples.map(function (s) {
           const sub = localMap[s.npsn];
           return {
             npsn: s.npsn,
@@ -1723,221 +1702,14 @@
             pertanyaan: sub && sub.uraianKendala && sub.uraianKendala !== "-" ? sub.uraianKendala : ""
           };
         });
-        liveUpdatedAt = "Mode Simulasi Lokal";
 
-        if (isDemoMode) {
-          activateDemoData();
-        } else {
-          allSchools = liveSchools;
-          showNotice("<strong>Mode Simulasi Lokal</strong>URL Google Apps Script belum diisi di <code>config.js</code>.");
-          lastUpdatedEl.textContent = liveUpdatedAt;
-          modeBadgeEl.textContent = "";
-          syncDemoButtonUI();
-        }
+        showNotice("<strong>Mode Simulasi Lokal</strong>URL Google Apps Script belum diisi di <code>config.js</code>.");
+        lastUpdatedEl.textContent = "Mode Simulasi Lokal";
+        modeBadgeEl.textContent = "";
         populateKecamatanDropdown();
         loadingPanel.classList.add("hidden");
         dashboardContent.classList.remove("hidden");
         renderAll();
-      }
-
-      // ============================================================
-      // GENERATOR DATA DUMMY (PRATINJAU LOKAL — TIDAK UBAH SHEETS)
-      // ============================================================
-      function syncDemoButtonUI() {
-        btnToggleDemoText.textContent = isDemoMode ? "Kembali ke Data Live" : "Coba Dummy";
-        btnToggleDemo.style.background = isDemoMode ? "#FEF3C7" : "";
-        btnToggleDemo.style.color = isDemoMode ? "#92400E" : "";
-        btnToggleDemo.style.borderColor = isDemoMode ? "#FCD34D" : "";
-      }
-
-      function buildDummySchools(baseList) {
-        const source = baseList && baseList.length > 0 ? baseList : [
-          { npsn: "20212578", namaSekolah: "SDN 1 CIGAYAM", kecamatan: "Kec. Banjaranyar" },
-          { npsn: "20212660", namaSekolah: "SDN 1 KARYAMUKTI", kecamatan: "Kec. Banjaranyar" },
-          { npsn: "20212563", namaSekolah: "SDN 1 CICAPAR", kecamatan: "Kec. Banjarsari" },
-          { npsn: "70053133", namaSekolah: "SDIT AN-NUR BANJARSARI", kecamatan: "Kec. Banjarsari" },
-          { npsn: "20211440", namaSekolah: "SDN 2 TAMBAKSARI", kecamatan: "Kec. Tambaksari" },
-          { npsn: "20211755", namaSekolah: "SDN 4 KASO", kecamatan: "Kec. Tambaksari" }
-        ];
-
-        // PRNG deterministik agar hasil dummy konsisten & realistis
-        let seed = 20261217;
-        function rand() {
-          seed = (seed * 1664525 + 1013904223) >>> 0;
-          return seed / 4294967296;
-        }
-
-        const namaDepan = [
-          "Asep", "Dedi", "Yayan", "Tatang", "Hendra", "Nandang", "Ujang", "Eman",
-          "Siti", "Ai", "Euis", "Neni", "Rina", "Lilis", "Wati", "Yuli", "Dewi", "Nina"
-        ];
-        const namaBelakang = [
-          "Hidayat", "Suryana", "Kurniawan", "Setiawan", "Permana", "Nugraha",
-          "Rahmawati", "Mulyani", "Kusumah", "Saputra", "Wahyuni", "Lestari", "Fauzi"
-        ];
-        const jabatanList = ["Kepala Sekolah", "Bendahara", "Operator Sekolah"];
-        const lainnyaDetail = [
-          "Lainnya: Pergantian Kepala Sekolah baru sehingga perlu pembaruan data penandatangan",
-          "Lainnya: Stok sarana di penyedia terdekat masih menunggu restock minggu depan",
-          "Lainnya: Akun SIPLah sekolah sedang proses reset kata sandi",
-          "Lainnya: Kendala jaringan internet saat mengunggah BAST di SIPLah"
-        ];
-        const pertanyaanList = [
-          // Topik 1 (4 sekolah menanyakan hal sama/mirip: OTP / ganti nomor HP VA BSI)
-          "Bagaimana prosedur perubahan nomor HP Bendahara untuk menerima kode OTP aktivasi Virtual Account BSI?",
-          "Nomor HP bendahara sudah ganti sehingga OTP aktivasi VA BSI belum masuk, bagaimana cara ubah nomor HP?",
-          "Mohon info cara ganti nomor HP bendahara agar kode OTP aktivasi VA BSI bisa masuk.",
-          "Bagaimana prosedur perubahan nomor HP Bendahara untuk menerima kode OTP aktivasi Virtual Account BSI?",
-          // Topik 2 (3 sekolah: barang datang bertahap & pembuatan BAST di SIPLah)
-          "Jika barang datang sebagian (bertahap), apakah BAST di SIPLah dibuat setelah seluruh paket lengkap diterima?",
-          "Barang datang bertahap sebagian dulu, kapan BAST di SIPLah dibuat? Menunggu lengkap semua diterima?",
-          "Apakah BAST SIPLah dibuat setelah seluruh barang diterima lengkap jika pengiriman bertahap?",
-          // Topik 3 (3 sekolah: batas akhir pembayaran jika pengiriman terlambat)
-          "Apakah batas akhir pembayaran ke penyedia dapat diperpanjang apabila pengiriman barang melewati jadwal estimasi?",
-          "Kapan batas akhir pembayaran ke penyedia kalau pengiriman barang terlambat melewati estimasi?",
-          "Apakah ada perpanjangan batas waktu pembayaran penyedia jika barang terlambat dikirim?",
-          // Topik 4 (2 sekolah: barang rusak saat diterima)
-          "Bagaimana penanganan apabila ditemukan 1–2 item sarana menulis yang rusak saat paket dibuka di sekolah?",
-          "Jika ada barang sarana menulis yang rusak saat paket diterima dan dibuka, bagaimana penanganannya?",
-          // Topik unik lainnya (6 sekolah)
-          "Apakah biaya ongkos kirim sudah termasuk dalam pagu harga satuan di katalog SIPLah?",
-          "Kepala Sekolah kami baru saja mutasi bulan ini, bagaimana mekanisme aktivasi VA BSI untuk Plt. Kepala Sekolah?",
-          "Email sekolah yang terdaftar di VA BSI sudah tidak aktif, ke mana kami harus mengajukan koreksi email?",
-          "Apakah sekolah yang sudah tuntas pembayaran masih perlu membawa berkas fisik saat kegiatan evaluasi nanti?",
-          "Mohon penjelasan tahapan rekonsiliasi pajak atas belanja sarana keterampilan menulis di SIPLah.",
-          "Jika pemesanan di SIPLah dibatalkan oleh penyedia karena stok habis, apakah bisa langsung memilih penyedia lain?"
-        ];
-
-        // Buat variasi tingkat progres per kecamatan (termasuk ada yang 100%, tinggi, sedang, rendah)
-        const kecRates = {};
-        const uniqueKecs = Array.from(new Set(source.map(function (s) { return s.kecamatan; }))).sort();
-        const ratePool = [1.0, 0.92, 0.85, 0.78, 0.72, 0.65, 0.58, 0.45, 0.35];
-        uniqueKecs.forEach(function (k, idx) {
-          kecRates[k] = ratePool[idx % ratePool.length];
-        });
-
-        let qIdx = 0;
-
-        return source.map(function (s, i) {
-          const fillRate = kecRates[s.kecamatan] != null ? kecRates[s.kecamatan] : 0.7;
-          const submitted = rand() < fillRate;
-          if (!submitted) {
-            return {
-              npsn: s.npsn,
-              namaSekolah: s.namaSekolah,
-              kecamatan: s.kecamatan,
-              sudahMengisi: false,
-              waktu: "",
-              namaPengisi: "",
-              jabatan: "",
-              statusBelanja: "",
-              statusBarang: "",
-              statusPembayaran: "",
-              kendala: "",
-              pertanyaan: ""
-            };
-          }
-
-          const namaPengisi =
-            namaDepan[Math.floor(rand() * namaDepan.length)] +
-            " " +
-            namaBelakang[Math.floor(rand() * namaBelakang.length)];
-          const jabatan = jabatanList[Math.floor(rand() * jabatanList.length)];
-          const jam = String(8 + Math.floor(rand() * 11)).padStart(2, "0");
-          const mnt = String(Math.floor(rand() * 60)).padStart(2, "0");
-          const waktu = "17 Des 2026, " + jam + "." + mnt + " WIB";
-
-          // Distribusi status yang konsisten secara logika
-          const rBelanja = rand();
-          let statusBelanja;
-          let statusBarang;
-          let statusPembayaran;
-          let kendala;
-
-          if (rBelanja < 0.66) {
-            statusBelanja = "Sudah belanja di SIPLah";
-            const rBarang = rand();
-            if (rBarang < 0.74) {
-              statusBarang = "Sudah diterima";
-              if (rand() < 0.82) {
-                statusPembayaran = "Sudah melakukan pembayaran";
-                kendala = "Tidak ada kendala (sudah tuntas)";
-              } else {
-                statusPembayaran = "Belum melakukan pembayaran";
-                kendala = rand() < 0.65
-                  ? "Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI"
-                  : "Salah email/HP Kepala Sekolah/Bendahara";
-              }
-            } else {
-              statusBarang = "Masih proses pengiriman";
-              statusPembayaran = "Belum melakukan pembayaran";
-              kendala = "Barang belum tiba";
-            }
-          } else if (rBelanja < 0.86) {
-            statusBelanja = "Masih proses pemilihan/pemesanan di SIPLah";
-            statusBarang = "Belum dikirim / Belum belanja";
-            statusPembayaran = "Belum melakukan pembayaran";
-            kendala = rand() < 0.72
-              ? "Kendala pemesanan/penyedia di SIPLah"
-              : lainnyaDetail[i % lainnyaDetail.length];
-          } else {
-            statusBelanja = "Belum melakukan belanja di SIPLah";
-            statusBarang = "Belum dikirim / Belum belanja";
-            statusPembayaran = "Belum melakukan pembayaran";
-            const rK = rand();
-            if (rK < 0.5) {
-              kendala = "Kepala Sekolah/Bendahara belum menerima email/SMS aktivasi VA BSI";
-            } else if (rK < 0.8) {
-              kendala = "Salah email/HP Kepala Sekolah/Bendahara";
-            } else {
-              kendala = lainnyaDetail[i % lainnyaDetail.length];
-            }
-          }
-
-          let pertanyaan = "";
-          if (qIdx < pertanyaanList.length && i % Math.max(1, Math.floor(source.length / 24)) === 2) {
-            pertanyaan = pertanyaanList[qIdx++];
-          }
-
-          return {
-            npsn: s.npsn,
-            namaSekolah: s.namaSekolah,
-            kecamatan: s.kecamatan,
-            sudahMengisi: true,
-            waktu: waktu,
-            namaPengisi: namaPengisi,
-            jabatan: jabatan,
-            statusBelanja: statusBelanja,
-            statusBarang: statusBarang,
-            statusPembayaran: statusPembayaran,
-            kendala: kendala,
-            pertanyaan: pertanyaan
-          };
-        });
-      }
-
-      function activateDemoData() {
-        isDemoMode = true;
-        allSchools = buildDummySchools(liveSchools);
-        const sudah = allSchools.filter(function (s) { return s.sudahMengisi; }).length;
-        lastUpdatedEl.textContent = "Pratinjau Data Dummy (" + fmtNum(sudah) + " / " + fmtNum(allSchools.length) + " sekolah)";
-        modeBadgeEl.textContent = "• Simulasi Browser (Sheets tidak berubah)";
-        showNotice(
-          "<strong>Mode Pratinjau Data Dummy Aktif</strong>" +
-          "Grafik di bawah menampilkan simulasi isian dummy dari <strong>" + fmtNum(allSchools.length) +
-          " sekolah</strong> agar Anda bisa mengecek tampilan grafik. Data asli di Google Sheets <strong>tidak berubah</strong>. " +
-          "Klik <strong>Kembali ke Data Live</strong> kapan saja untuk melihat data sebenarnya."
-        );
-        syncDemoButtonUI();
-      }
-
-      function deactivateDemoData() {
-        isDemoMode = false;
-        allSchools = liveSchools;
-        showNotice("");
-        lastUpdatedEl.textContent = IS_LIVE_BACKEND ? ("Diperbarui: " + liveUpdatedAt) : liveUpdatedAt;
-        modeBadgeEl.textContent = IS_LIVE_BACKEND ? "• Google Sheets Live" : "";
-        syncDemoButtonUI();
       }
 
       function populateKecamatanDropdown() {
@@ -2824,17 +2596,6 @@
             })
           );
         }
-      });
-
-      btnToggleDemo.addEventListener("click", function () {
-        if (isDemoMode) {
-          deactivateDemoData();
-        } else {
-          activateDemoData();
-        }
-        currentPage = 1;
-        populateKecamatanDropdown();
-        renderAll();
       });
 
       btnRefresh.addEventListener("click", fetchDashboardData);
