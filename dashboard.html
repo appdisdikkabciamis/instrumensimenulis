@@ -869,9 +869,21 @@
     .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid var(--green-border); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
     .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
     .badge-gray { background: #F1F5F9; color: var(--muted); border: 1px solid var(--border-soft); }
 
     /* Questions */
+    .q-summary-bar {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--navy);
+      font-size: 13px;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
     .questions-list {
       display: flex;
       flex-direction: column;
@@ -886,6 +898,12 @@
       background: #FAFBFD;
     }
 
+    .question-card.is-multi {
+      border-left-color: var(--blue);
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06);
+    }
+
     .question-top {
       display: flex;
       align-items: flex-start;
@@ -893,6 +911,32 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .q-group-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: #EDF2F7;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .question-card.is-multi .q-rank {
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .question-school {
@@ -913,6 +957,87 @@
       white-space: pre-wrap;
       word-break: break-word;
       margin-bottom: 10px;
+    }
+
+    .question-card.is-multi .question-body {
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .q-schools-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-school-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--slate);
+      background: #F1F5F9;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .q-school-chip strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .q-variants-toggle {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-variants-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .q-variants-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-variant-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+    }
+
+    .q-variant-text {
+      color: var(--text);
+      margin-bottom: 5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .q-variant-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .question-foot {
@@ -1264,9 +1389,25 @@
         <div class="card-header">
           <div>
             <h2>Pertanyaan untuk Sesi Diskusi</h2>
-            <p>Pertanyaan yang dikirim perwakilan sekolah untuk dibahas bersama saat acara</p>
+            <p>Pertanyaan yang sama atau mirip otomatis dikelompokkan agar lebih mudah dibahas saat sesi diskusi</p>
           </div>
+          <button type="button" class="btn-outline" id="btnExportQuestionsCsv">Unduh CSV Pertanyaan</button>
         </div>
+
+        <div class="sub-tabs" id="questionModeTabs">
+          <button type="button" class="sub-tab-btn active" data-qmode="grouped">
+            Rekap Sama / Mirip <span class="sub-tab-count" id="qTabCountGrouped">0</span>
+          </button>
+          <button type="button" class="sub-tab-btn" data-qmode="detail">
+            Detail per Sekolah <span class="sub-tab-count" id="qTabCountDetail">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-row">
+          <input type="search" id="searchQuestionInput" placeholder="Cari kata kunci pertanyaan, nama sekolah, atau kecamatan..." />
+        </div>
+
+        <div class="q-summary-bar hidden" id="questionsSummaryBar"></div>
         <div id="questionsContainer"></div>
       </section>
     </main>
@@ -1334,6 +1475,8 @@
       let activeView = "overview";
       let selectedKecamatan = "";
       let activeTab = "all";
+      let questionMode = "grouped";
+      let questionSearchQuery = "";
       let selectedKendala = "";
       let searchQuery = "";
       let sortKecMode = "pctDesc";
@@ -1377,10 +1520,14 @@
       const pageIndicator = document.getElementById("pageIndicator");
       const btnPrevPage = document.getElementById("btnPrevPage");
       const btnNextPage = document.getElementById("btnNextPage");
+      const questionModeTabs = document.getElementById("questionModeTabs");
+      const searchQuestionInput = document.getElementById("searchQuestionInput");
+      const questionsSummaryBar = document.getElementById("questionsSummaryBar");
       const questionsContainer = document.getElementById("questionsContainer");
 
       const btnExportKecCsv = document.getElementById("btnExportKecCsv");
       const btnExportSchoolsCsv = document.getElementById("btnExportSchoolsCsv");
+      const btnExportQuestionsCsv = document.getElementById("btnExportQuestionsCsv");
 
       KENDALA_OPTS.forEach(function (opt) {
         const option = document.createElement("option");
@@ -1636,15 +1783,26 @@
           "Lainnya: Kendala jaringan internet saat mengunggah BAST di SIPLah"
         ];
         const pertanyaanList = [
-          "Apakah batas akhir pembayaran ke penyedia dapat diperpanjang apabila pengiriman barang melewati jadwal estimasi?",
+          // Topik 1 (4 sekolah menanyakan hal sama/mirip: OTP / ganti nomor HP VA BSI)
           "Bagaimana prosedur perubahan nomor HP Bendahara untuk menerima kode OTP aktivasi Virtual Account BSI?",
+          "Nomor HP bendahara sudah ganti sehingga OTP aktivasi VA BSI belum masuk, bagaimana cara ubah nomor HP?",
+          "Mohon info cara ganti nomor HP bendahara agar kode OTP aktivasi VA BSI bisa masuk.",
+          "Bagaimana prosedur perubahan nomor HP Bendahara untuk menerima kode OTP aktivasi Virtual Account BSI?",
+          // Topik 2 (3 sekolah: barang datang bertahap & pembuatan BAST di SIPLah)
           "Jika barang datang sebagian (bertahap), apakah BAST di SIPLah dibuat setelah seluruh paket lengkap diterima?",
-          "Apakah bukti pembayaran dan dokumentasi penerimaan barang juga wajib diunggah di luar aplikasi SIPLah?",
-          "Penyedia di SIPLah meminta konfirmasi ulang spesifikasi paket, apakah ada daftar spesifikasi acuan resmi?",
-          "Kepala Sekolah kami baru saja mutasi bulan ini, bagaimana mekanisme aktivasi VA BSI untuk Plt. Kepala Sekolah?",
-          "Apakah biaya ongkos kirim sudah termasuk dalam pagu harga satuan di katalog SIPLah?",
+          "Barang datang bertahap sebagian dulu, kapan BAST di SIPLah dibuat? Menunggu lengkap semua diterima?",
+          "Apakah BAST SIPLah dibuat setelah seluruh barang diterima lengkap jika pengiriman bertahap?",
+          // Topik 3 (3 sekolah: batas akhir pembayaran jika pengiriman terlambat)
+          "Apakah batas akhir pembayaran ke penyedia dapat diperpanjang apabila pengiriman barang melewati jadwal estimasi?",
+          "Kapan batas akhir pembayaran ke penyedia kalau pengiriman barang terlambat melewati estimasi?",
+          "Apakah ada perpanjangan batas waktu pembayaran penyedia jika barang terlambat dikirim?",
+          // Topik 4 (2 sekolah: barang rusak saat diterima)
           "Bagaimana penanganan apabila ditemukan 1–2 item sarana menulis yang rusak saat paket dibuka di sekolah?",
-          "Email sekolah yang terdaftar di VA BSI sudah tidak aktif, ke mana kami harus mengajukan koreksi data?",
+          "Jika ada barang sarana menulis yang rusak saat paket diterima dan dibuka, bagaimana penanganannya?",
+          // Topik unik lainnya (6 sekolah)
+          "Apakah biaya ongkos kirim sudah termasuk dalam pagu harga satuan di katalog SIPLah?",
+          "Kepala Sekolah kami baru saja mutasi bulan ini, bagaimana mekanisme aktivasi VA BSI untuk Plt. Kepala Sekolah?",
+          "Email sekolah yang terdaftar di VA BSI sudah tidak aktif, ke mana kami harus mengajukan koreksi email?",
           "Apakah sekolah yang sudah tuntas pembayaran masih perlu membawa berkas fisik saat kegiatan evaluasi nanti?",
           "Mohon penjelasan tahapan rekonsiliasi pajak atas belanja sarana keterampilan menulis di SIPLah.",
           "Jika pemesanan di SIPLah dibatalkan oleh penyedia karena stok habis, apakah bisa langsung memilih penyedia lain?"
@@ -1737,7 +1895,7 @@
           }
 
           let pertanyaan = "";
-          if (qIdx < pertanyaanList.length && i % Math.max(1, Math.floor(source.length / 16)) === 2) {
+          if (qIdx < pertanyaanList.length && i % Math.max(1, Math.floor(source.length / 24)) === 2) {
             pertanyaan = pertanyaanList[qIdx++];
           }
 
@@ -2204,9 +2362,225 @@
         btnNextPage.disabled = currentPage >= totalPages;
       }
 
+      // ============================================================
+      // PENGELOMPOKAN PERTANYAAN YANG SAMA / MIRIP
+      // ============================================================
+      const ID_STOPWORDS = new Set([
+        "apakah", "apa", "bagaimana", "gimana", "bgmn", "gmn", "kapan", "kpn", "kenapa", "knp", "mengapa",
+        "siapa", "dimana", "mana", "berapa", "mohon", "tolong", "minta", "tanya", "bertanya", "ingin", "mau",
+        "info", "informasi", "penjelasan", "kami", "kita", "saya", "aku", "bapak", "ibu", "pak", "bu",
+        "sekolah", "sd", "sdn", "yang", "yg", "dan", "atau", "di", "ke", "dari", "dr", "pada", "untuk", "utk",
+        "dengan", "dgn", "oleh", "sebagai", "dalam", "saat", "ketika", "jika", "apabila", "bila", "kalau", "kalo",
+        "karena", "krn", "sehingga", "agar", "supaya", "jadi", "jd", "ini", "itu", "tersebut", "tsb",
+        "sudah", "sdh", "udah", "belum", "blm", "masih", "akan", "sedang", "baru", "saja", "telah", "pernah",
+        "bisa", "bs", "dapat", "dpt", "harus", "wajib", "perlu", "boleh", "ada", "tidak", "tdk", "tak", "gak", "ga",
+        "bukan", "juga", "pun", "lagi", "lebih", "sangat", "semua", "seluruh", "tiap", "setiap", "nanti",
+        "dulu", "ya", "kah", "nya", "cara", "prosedur", "mekanisme", "solusi", "solusinya", "langkah",
+        "hal", "tentang", "mengenai", "atas", "terkait", "bagi", "ke", "satu", "dua", "item"
+      ]);
+
+      const SYNONYM_RULES = [
+        [/\bvirtual\s+account\b/g, "va"],
+        [/\bkepala\s+sekolah\b/g, "kepsek"],
+        [/\bks\b/g, "kepsek"],
+        [/\bno\.?\s*hp\b/g, "nohp"],
+        [/\bnomor\s+hp\b/g, "nohp"],
+        [/\bno\.?\s*wa\b/g, "nohp"],
+        [/\bnomor\s+wa\b/g, "nohp"],
+        [/\bwhatsapp\b/g, "nohp"],
+        [/\bhape\b/g, "nohp"],
+        [/\bhp\b/g, "nohp"],
+        [/\bongkos\s+kirim\b/g, "ongkir"],
+        [/\bsipla\b/g, "siplah"],
+        [/\btgl\b/g, "tanggal"],
+        [/\bbend\b/g, "bendahara"],
+        [/\bplh\b/g, "plt"]
+      ];
+
+      const DOMAIN_COMMON_WEIGHTS = {
+        va: 0.35,
+        bsi: 0.35,
+        siplah: 0.35,
+        barang: 0.4,
+        paket: 0.4,
+        sarana: 0.3,
+        menulis: 0.3,
+        keterampilan: 0.3,
+        bantuan: 0.3,
+        penyedia: 0.45
+      };
+
+      const STEM_MAP = {
+        pembayaran: "bayar", membayar: "bayar", dibayar: "bayar", bayarnya: "bayar",
+        pengiriman: "kirim", mengirim: "kirim", dikirim: "kirim", kirimnya: "kirim",
+        aktivasi: "aktivasi", aktifkan: "aktivasi", mengaktifkan: "aktivasi", diaktifkan: "aktivasi",
+        perubahan: "ganti", ubah: "ganti", mengubah: "ganti", diubah: "ganti", diganti: "ganti", penggantian: "ganti", mengganti: "ganti",
+        penerimaan: "terima", menerima: "terima", diterima: "terima",
+        pemesanan: "pesan", memesan: "pesan", dipesan: "pesan",
+        pelaporan: "lapor", melaporkan: "lapor", dilaporkan: "lapor", laporan: "lapor",
+        diperpanjang: "panjang", perpanjang: "panjang", perpanjangan: "panjang",
+        dibatalkan: "batal", membatalkan: "batal", pembatalan: "batal",
+        kerusakan: "rusak", dirusak: "rusak",
+        penanganan: "tangani", penanganannya: "tangani", menangani: "tangani",
+        dibuat: "buat", membuat: "buat", pembuatan: "buat",
+        dibuka: "buka", membuka: "buka",
+        ditemukan: "temu", menemukan: "temu",
+        melewati: "lewat", terlambat: "lewat", keterlambatan: "lewat",
+        estimasi: "jadwal",
+        batas: "batas", tenggat: "batas", deadline: "batas",
+        waktu: "batas",
+        sebagian: "bertahap", parsial: "bertahap",
+        koreksi: "ganti", perbaikan: "ganti", perbarui: "ganti", update: "ganti",
+        mengajukan: "aju", pengajuan: "aju",
+        datang: "tiba", sampai: "tiba",
+        kode: "otp"
+      };
+
+      function tokenWeight(tok) {
+        return DOMAIN_COMMON_WEIGHTS[tok] != null ? DOMAIN_COMMON_WEIGHTS[tok] : 1.0;
+      }
+
+      function normalizeQuestionText(text) {
+        let s = String(text || "").toLowerCase();
+        s = s.replace(/[–—]/g, " ");
+        s = s.replace(/[^a-z0-9\s]/g, " ");
+        s = s.replace(/\s+/g, " ").trim();
+        SYNONYM_RULES.forEach(function (rule) {
+          s = s.replace(rule[0], rule[1]);
+        });
+        return s.replace(/\s+/g, " ").trim();
+      }
+
+      function extractQuestionKeywords(normalized) {
+        const words = normalized.split(" ");
+        const keywords = new Set();
+        for (let i = 0; i < words.length; i++) {
+          let w = words[i];
+          if (!w || w.length < 2 || /^\d+$/.test(w)) continue;
+          if (ID_STOPWORDS.has(w)) continue;
+          if (STEM_MAP[w]) w = STEM_MAP[w];
+          else if (w.length > 5 && w.endsWith("nya")) w = w.slice(0, -3);
+          if (w.length >= 2 && !ID_STOPWORDS.has(w)) {
+            keywords.add(w);
+          }
+        }
+        return keywords;
+      }
+
+      function computeQuestionSimilarity(a, b) {
+        if (a.norm === b.norm) return { similar: true, score: 2 };
+        const setA = a.keywords;
+        const setB = b.keywords;
+        if (setA.size === 0 || setB.size === 0) return { similar: false, score: 0 };
+
+        let weightA = 0;
+        let weightB = 0;
+        let sharedWeight = 0;
+        let sharedHighSignal = 0;
+
+        setA.forEach(function (tok) {
+          const w = tokenWeight(tok);
+          weightA += w;
+          if (setB.has(tok)) {
+            sharedWeight += w;
+            if (w >= 0.9) sharedHighSignal++;
+          }
+        });
+        setB.forEach(function (tok) {
+          weightB += tokenWeight(tok);
+        });
+
+        if (sharedWeight <= 0) return { similar: false, score: 0 };
+
+        const minWeight = Math.min(weightA, weightB);
+        const dice = (2 * sharedWeight) / (weightA + weightB);
+        const containment = sharedWeight / minWeight;
+
+        const isSingleMatch = setA.size === 1 && setB.size === 1 && sharedHighSignal === 1;
+        const isStrongMatch =
+          sharedHighSignal >= 2 &&
+          (dice >= 0.45 || (containment >= 0.65 && sharedWeight >= 2.2));
+        const isBroadMatch = sharedHighSignal >= 3 && dice >= 0.36;
+
+        return {
+          similar: isSingleMatch || isStrongMatch || isBroadMatch,
+          score: dice
+        };
+      }
+
+      function groupSimilarQuestions(questions) {
+        const prepared = questions.map(function (q) {
+          const norm = normalizeQuestionText(q.pertanyaan);
+          return {
+            school: q,
+            norm: norm,
+            keywords: extractQuestionKeywords(norm)
+          };
+        });
+
+        const groups = [];
+        prepared.forEach(function (entry) {
+          let matchedGroup = null;
+          let bestScore = 0;
+
+          for (let i = 0; i < groups.length; i++) {
+            const g = groups[i];
+            const sim = computeQuestionSimilarity(entry, g.anchor);
+            if (sim.similar && sim.score > bestScore) {
+              bestScore = sim.score;
+              matchedGroup = g;
+            }
+          }
+
+          if (matchedGroup) {
+            matchedGroup.entries.push(entry);
+          } else {
+            groups.push({ anchor: entry, entries: [entry] });
+          }
+        });
+
+        const result = groups.map(function (g) {
+          // Pilih redaksi representatif: paling sering muncul persis, jika seri pilih yang paling jelas
+          const freq = {};
+          g.entries.forEach(function (e) {
+            freq[e.norm] = (freq[e.norm] || 0) + 1;
+          });
+          let bestEntry = g.entries[0];
+          let bestFreq = freq[bestEntry.norm] || 0;
+          for (let i = 1; i < g.entries.length; i++) {
+            const cur = g.entries[i];
+            const curFreq = freq[cur.norm] || 0;
+            if (curFreq > bestFreq || (curFreq === bestFreq && cur.school.pertanyaan.length > bestEntry.school.pertanyaan.length)) {
+              bestEntry = cur;
+              bestFreq = curFreq;
+            }
+          }
+
+          return {
+            representative: bestEntry.school.pertanyaan,
+            count: g.entries.length,
+            items: g.entries.map(function (e) { return e.school; })
+          };
+        });
+
+        // Urutkan dari yang paling banyak ditanyakan sekolah
+        result.sort(function (a, b) {
+          return b.count - a.count || a.representative.localeCompare(b.representative, "id");
+        });
+
+        return result;
+      }
+
       function renderQuestions(questions) {
+        const allGroups = groupSimilarQuestions(questions);
+        document.getElementById("qTabCountGrouped").textContent = fmtNum(allGroups.length);
+        document.getElementById("qTabCountDetail").textContent = fmtNum(questions.length);
+
+        const qFilter = questionSearchQuery.trim().toLowerCase();
         questionsContainer.innerHTML = "";
+
         if (questions.length === 0) {
+          questionsSummaryBar.classList.add("hidden");
           questionsContainer.innerHTML =
             '<div class="empty-state">Belum ada pertanyaan sesi diskusi yang masuk' +
             (selectedKecamatan ? " di " + escapeHtml(selectedKecamatan) : "") +
@@ -2214,9 +2588,132 @@
           return;
         }
 
+        const multiGroupsCount = allGroups.filter(function (g) { return g.count > 1; }).length;
+        questionsSummaryBar.innerHTML =
+          "<strong>" + fmtNum(questions.length) + " pertanyaan masuk</strong> diringkas menjadi <strong>" +
+          fmtNum(allGroups.length) + " topik pertanyaan</strong>" +
+          (multiGroupsCount > 0
+            ? " (" + fmtNum(multiGroupsCount) + " topik ditanyakan oleh lebih dari 1 sekolah)."
+            : " (seluruh pertanyaan unik).");
+        questionsSummaryBar.classList.remove("hidden");
+
+        if (questionMode === "grouped") {
+          const filteredGroups = qFilter
+            ? allGroups.filter(function (g) {
+                const hay = [
+                  g.representative,
+                  g.items.map(function (s) {
+                    return [s.namaSekolah, s.kecamatan, s.npsn, s.namaPengisi, s.pertanyaan, s.kendala].join(" ");
+                  }).join(" ")
+                ].join(" ").toLowerCase();
+                return hay.indexOf(qFilter) !== -1;
+              })
+            : allGroups;
+
+          if (filteredGroups.length === 0) {
+            questionsContainer.innerHTML =
+              '<div class="empty-state">Tidak ada topik pertanyaan yang sesuai dengan pencarian.</div>';
+            return;
+          }
+
+          const list = document.createElement("div");
+          list.className = "questions-list";
+
+          filteredGroups.forEach(function (g, idx) {
+            const isMulti = g.count > 1;
+            const item = document.createElement("article");
+            item.className = "question-card" + (isMulti ? " is-multi" : "");
+
+            const chipsHtml = g.items
+              .map(function (s) {
+                return (
+                  '<span class="q-school-chip"><strong>' +
+                  escapeHtml(s.namaSekolah) +
+                  "</strong> &bull; " +
+                  escapeHtml(s.kecamatan) +
+                  "</span>"
+                );
+              })
+              .join("");
+
+            const variantsHtml = isMulti
+              ? g.items
+                  .map(function (s) {
+                    return (
+                      '<div class="q-variant-item">' +
+                        '<div class="q-variant-text">"' + escapeHtml(s.pertanyaan) + '"</div>' +
+                        '<div class="q-variant-meta">' +
+                          "<span><strong>" + escapeHtml(s.namaSekolah) + "</strong> (" + escapeHtml(s.kecamatan) + ") &bull; " +
+                          escapeHtml(s.namaPengisi || "-") + (s.jabatan ? " (" + escapeHtml(s.jabatan) + ")" : "") + "</span>" +
+                          "<span>" + escapeHtml(s.waktu || "-") + "</span>" +
+                        "</div>" +
+                      "</div>"
+                    );
+                  })
+                  .join("")
+              : "";
+
+            item.innerHTML =
+              '<div class="question-top">' +
+                '<div class="q-group-head">' +
+                  '<span class="q-rank">#' + (idx + 1) + "</span>" +
+                  '<span class="badge ' + (isMulti ? "badge-blue" : "badge-gray") + '">' +
+                    (isMulti ? ("Ditanyakan " + fmtNum(g.count) + " Sekolah") : "1 Sekolah") +
+                  "</span>" +
+                "</div>" +
+                (!isMulti
+                  ? '<span class="badge ' + (isTuntas(g.items[0]) ? "badge-green" : "badge-amber") + ' badge-wrap">' + escapeHtml(g.items[0].kendala || "-") + "</span>"
+                  : "") +
+              "</div>" +
+              '<div class="question-body">' + escapeHtml(g.representative) + "</div>" +
+              '<div class="q-schools-chips">' + chipsHtml + "</div>" +
+              (isMulti
+                ? '<button type="button" class="q-variants-toggle" aria-expanded="false">Lihat detail redaksi dari ' + fmtNum(g.count) + ' sekolah &#9662;</button>' +
+                  '<div class="q-variants-list hidden">' + variantsHtml + "</div>"
+                : '<div class="question-foot">' +
+                    "<span>Pengisi: <strong>" + escapeHtml(g.items[0].namaPengisi || "-") + "</strong>" +
+                    (g.items[0].jabatan ? " (" + escapeHtml(g.items[0].jabatan) + ")" : "") + "</span>" +
+                    "<span>" + escapeHtml(g.items[0].waktu || "-") + "</span>" +
+                  "</div>");
+
+            if (isMulti) {
+              const toggleBtn = item.querySelector(".q-variants-toggle");
+              const variantsEl = item.querySelector(".q-variants-list");
+              toggleBtn.addEventListener("click", function () {
+                const isHidden = variantsEl.classList.toggle("hidden");
+                this.setAttribute("aria-expanded", String(!isHidden));
+                this.innerHTML = isHidden
+                  ? ("Lihat detail redaksi dari " + fmtNum(g.count) + " sekolah &#9662;")
+                  : ("Sembunyikan detail redaksi &#9652;");
+              });
+            }
+
+            list.appendChild(item);
+          });
+
+          questionsContainer.appendChild(list);
+          return;
+        }
+
+        // Mode Detail per Sekolah
+        const filteredDetail = qFilter
+          ? questions.filter(function (s) {
+              const hay = [s.namaSekolah, s.kecamatan, s.npsn, s.namaPengisi, s.jabatan, s.kendala, s.pertanyaan]
+                .join(" ")
+                .toLowerCase();
+              return hay.indexOf(qFilter) !== -1;
+            })
+          : questions;
+
+        if (filteredDetail.length === 0) {
+          questionsContainer.innerHTML =
+            '<div class="empty-state">Tidak ada pertanyaan sekolah yang sesuai dengan pencarian.</div>';
+          return;
+        }
+
         const list = document.createElement("div");
         list.className = "questions-list";
-        questions.forEach(function (s) {
+        filteredDetail.forEach(function (s) {
           const item = document.createElement("article");
           item.className = "question-card";
           item.innerHTML =
@@ -2279,6 +2776,54 @@
         btn.addEventListener("click", function () {
           switchView(this.dataset.view);
         });
+      });
+
+      questionModeTabs.querySelectorAll(".sub-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          questionMode = this.dataset.qmode;
+          questionModeTabs.querySelectorAll(".sub-tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.qmode === questionMode);
+          });
+          const submitted = getScopedSchools().filter(function (s) { return s.sudahMengisi; });
+          const questions = submitted.filter(function (s) { return s.pertanyaan && s.pertanyaan !== "-"; });
+          renderQuestions(questions);
+        });
+      });
+
+      searchQuestionInput.addEventListener("input", function () {
+        questionSearchQuery = this.value;
+        const submitted = getScopedSchools().filter(function (s) { return s.sudahMengisi; });
+        const questions = submitted.filter(function (s) { return s.pertanyaan && s.pertanyaan !== "-"; });
+        renderQuestions(questions);
+      });
+
+      btnExportQuestionsCsv.addEventListener("click", function () {
+        const submitted = getScopedSchools().filter(function (s) { return s.sudahMengisi; });
+        const questions = submitted.filter(function (s) { return s.pertanyaan && s.pertanyaan !== "-"; });
+
+        if (questionMode === "grouped") {
+          const groups = groupSimilarQuestions(questions);
+          downloadCsv(
+            "rekap_pertanyaan_simenulis_2026_" + todayStamp() + ".csv",
+            ["No", "Jumlah Sekolah", "Pertanyaan Utama", "Daftar Sekolah Penanya"],
+            groups.map(function (g, idx) {
+              return [
+                idx + 1,
+                g.count,
+                g.representative,
+                g.items.map(function (s) { return s.namaSekolah + " (" + s.kecamatan + ")"; }).join("; ")
+              ];
+            })
+          );
+        } else {
+          downloadCsv(
+            "detail_pertanyaan_sekolah_simenulis_2026_" + todayStamp() + ".csv",
+            ["No", "NPSN", "Nama Sekolah", "Kecamatan", "Nama Pengisi", "Jabatan", "Kendala Utama", "Pertanyaan untuk Sesi Diskusi", "Waktu"],
+            questions.map(function (s, idx) {
+              return [idx + 1, s.npsn, s.namaSekolah, s.kecamatan, s.namaPengisi, s.jabatan, s.kendala, s.pertanyaan, s.waktu];
+            })
+          );
+        }
       });
 
       btnToggleDemo.addEventListener("click", function () {
